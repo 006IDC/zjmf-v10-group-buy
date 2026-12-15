@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_call:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    defaults:
+      run:
+        working-directory: community_group_buy
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.3', '7.4', '8.3']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          path: community_group_buy
+      - name: Scan source and history for secrets and private data
+        if: matrix.php == '8.3'
+        run: bash .github/privacy.sh source
+      - name: Check installer and offline upgrade instructions
+        run: python3 .github/check_installation.py
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: bcmath, mbstring, pdo_sqlite, zip
+          coverage: none
+      - name: Preserve plugin state on upgrade
+        run: php tests/upgrade_state.php
+      - name: PHP syntax
+        run: find . -type f -name '*.php' -not -path './dist/*' -print0 | xargs -0 -n1 php -l
+      - name: Contract and money tests
+        run: |
+          php tests/money_test.php
+          php tests/contract_test.php
+          php tests/promo_dependency_test.php
+          php tests/release_order_test.php
+          php tests/group_pagination_test.php
+          php tests/group_history_test.php
+          php tests/client_cursor_test.php
+          php tools/repository_audit.php
+      - name: JavaScript syntax
+        if: matrix.php == '8.3'
+        run: |
+          node --test tests/product-search.test.cjs
+          node --test tests/client-list.test.cjs
+          node --check public/group-buy-admin.js
+          node --check public/group-buy-client.js
+      - name: Template parity
+        if: matrix.php == '8.3'
+        run: |
+          cmp template/clientarea/index.html template/clientarea/pc/default/index.html
+          cmp template/clientarea/index.html template/clientarea/mobile/default/index.html
+      - name: Build and verify V10 package
+        run: php tools/build_release.php
+      - name: Verify V10 release metadata and archive
+        run: python3 tools/check_package.py
+      - name: Check template freshness and versioned assets in ZIP
+        run: python3 tests/template_upgrade.py
+      - name: Scan verified packages for secrets and private data
+        if: matrix.php == '8.3'
+        run: bash .github/privacy.sh package
