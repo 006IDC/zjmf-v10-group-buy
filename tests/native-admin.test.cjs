@@ -50,3 +50,17 @@ test('原生后台保存前只对移除或关闭补贴要求确认', async () =>
   instance.removing=false;await instance.confirmRemoval();assert.equal(calls,1);
   await instance.saveSettings();await instance.confirmRemoval();assert.equal(calls,2);
 });
+
+test('跨页操作仅影响本页，跳过免费及隐藏商品并显示准确差异', () => {
+  const {instance:v}=mount(()=>{throw Error('no network on selection')});
+  v.original={normal_product_ids:[5],subsidy_product_ids:[8]};
+  v.ready=true; v.normalIds=[5];v.subsidyIds=[8];v.productPageSize=3;
+  v.products=[{id:1,name:'西安'},{id:2,name:'西安',hidden:1},{id:3,pay_type:'free'},{id:5,name:'厦门'}];
+  v.selectPage('normal',true);
+  assert.deepEqual(v.normalIds,[1,5]);
+  v.normalPage=2;v.selectPage('normal',false);
+  assert.deepEqual(v.normalIds,[1]);assert.deepEqual(v.subsidyIds,[8]);
+  assert.equal(v.changeList('normal').removed[0],'厦门 #5');
+  v.$checkPermission=()=>false;v.selectPage('normal',true);
+  assert.deepEqual(v.normalIds,[1]);
+});

@@ -8,6 +8,12 @@
             <span>基础拼团白名单 · 勾选的商品可发起 3 人、5 人或 10 人团。</span>
             <t-input style="width:245px" v-model="normalKeyword" placeholder="搜索商品名称或 ID" clearable @input="searchProducts('normal')"></t-input>
           </div>
+            <t-space v-if="ready" break-line align="center" style="margin:0 0 12px">
+              <t-button v-if="canManage" theme="default" :disabled="saving" @click="selectPage('normal',true)">勾选本页可售商品</t-button>
+              <t-button v-if="canManage" theme="default" :disabled="saving" @click="selectPage('normal',false)">取消本页勾选</t-button>
+              <span>共选 {{normalIds.length}} 款</span>
+              <span v-if="canManage">{{changeText('normal')}}</span>
+            </t-space>
             <t-table row-key="id" :data="normalProducts" :columns="productColumns" :loading="loading" hover>
               <template #selected="{row}"><t-checkbox :checked="normalIds.includes(Number(row.id))" :disabled="!canManage || saving || !selectable(row) && !normalIds.includes(Number(row.id))" @change="toggleProduct('normal', row, $event)"></t-checkbox></template>
               <template #name="{row}">{{row.name}}<small v-if="row.group_name"> · {{row.group_name}}</small></template>
@@ -22,6 +28,12 @@
             <t-input style="width:245px" v-model="subsidyKeyword" placeholder="搜索基础款名称或 ID" clearable @input="searchProducts('subsidy')"></t-input>
           </div>
           <t-alert style="margin-bottom:16px" theme="warning" message="成团后每人首次开通都付0.1元，续费按 V10 正常价格执行。每团预留预算为基础售价的 65% 减去 0.1 元，再乘以 10 人。"></t-alert>
+            <t-space v-if="ready" break-line align="center" style="margin:0 0 12px">
+              <t-button v-if="canManage" theme="default" :disabled="saving" @click="selectPage('subsidy',true)">勾选本页可售商品</t-button>
+              <t-button v-if="canManage" theme="default" :disabled="saving" @click="selectPage('subsidy',false)">取消本页勾选</t-button>
+              <span>共选 {{subsidyIds.length}} 款</span>
+              <span v-if="canManage">{{changeText('subsidy')}}</span>
+            </t-space>
             <t-table row-key="id" :data="subsidyProducts" :columns="subsidyColumns" :loading="loading" hover>
               <template #selected="{row}"><t-checkbox :checked="subsidyIds.includes(Number(row.id))" :disabled="!canManage || saving || !selectable(row) && !subsidyIds.includes(Number(row.id))" @change="toggleProduct('subsidy', row, $event)"></t-checkbox></template>
               <template #name="{row}">{{row.name}}<small v-if="row.group_name"> · {{row.group_name}}</small></template>
@@ -59,12 +71,23 @@
       <div v-if="tab==='settings'||tab==='subsidy'" class="common-header top">
         <t-space break-line align="center">
           <t-button v-if="canManage" :loading="saving" :disabled="!ready" @click="saveSettings">保存白名单与风控设置</t-button>
+          <div v-if="canManage && ready" style="width:100%">
+            <div v-for="mode in ['normal','subsidy']" :key="mode" style="overflow-wrap:anywhere">
+              <p v-if="changeList(mode).added.length">{{mode==='normal'?'基础':'补贴'}}新增 · {{changeList(mode).added.join('、')}}</p>
+              <p v-if="changeList(mode).removed.length">{{mode==='normal'?'基础':'补贴'}}移出 · {{changeList(mode).removed.join('、')}}</p>
+            </div>
+          </div>
           <span v-if="canManage"><strong>保存影响</strong>　两个页签一起保存。移出商品或停用补贴会终止对应未成团并释放预留预算。</span>
           <span v-else>当前角色仅可查看。</span>
         </t-space>
       </div>
     </t-card>
     <t-dialog header="确认调整白名单" theme="warning" :visible.sync="removing" :close-on-overlay-click="false" @confirm="confirmRemoval">
+      <div v-for="mode in ['normal','subsidy']" :key="mode" style="overflow-wrap:anywhere">
+        <p>{{changeText(mode)}}</p>
+        <p v-if="changeList(mode).removed.length">移出 {{changeList(mode).removed.join('、')}}</p>
+      </div>
+      <p v-if="original && Number(original.subsidy_enabled) && !form.subsidy_enabled">将停用补贴。</p>
       移出商品或关闭补贴后，对应的未成团将终止，已成团权益不受影响。确定保存吗？
     </t-dialog>
   </com-config>

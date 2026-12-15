@@ -44,6 +44,27 @@
           return source.filter(function (product) { return !keyword || String(product.id).includes(keyword) || String(product.name || '').toLowerCase().includes(keyword); });
         },
         productPagination: function (mode) { return { current: mode === 'normal' ? this.normalPage : this.subsidyPage, pageSize: this.productPageSize, total: this.visibleProducts(mode).length }; },
+        changeList: function (mode) {
+          var old = ((this.original||{})[mode+'_product_ids'] || []).map(Number);
+          var ids = mode==='normal' ? this.normalIds : this.subsidyIds;
+          var names = new Map(this.products.map(function(p){return [Number(p.id),p.name];}));
+          function label(id){return (names.get(id)||'商品')+' #'+id;}
+          return {
+            added: ids.filter(function(id){return !old.includes(id);}).map(label),
+            removed: old.filter(function(id){return !ids.includes(id);}).map(label)
+          };
+        },
+        changeText: function(mode){
+          var change=this.changeList(mode);
+          return (mode==='normal'?'基础拼团':'补贴拼团')+' · 新增 '+change.added.length+' 款，移出 '+change.removed.length+' 款';
+        },
+        selectPage: function(mode,checked) {
+          if(!this.ready||!this.canManage||this.saving)return;
+          var self=this;
+          (mode==='normal'?this.normalProducts:this.subsidyProducts).forEach(function(row){
+            self.toggleProduct(mode,row,checked);
+          });
+        },
         toggleProduct: function (mode, product, checked) {
           if(!this.canManage || this.saving || (checked && !this.selectable(product)))return;
           var list = mode === 'normal' ? this.normalIds : this.subsidyIds;
