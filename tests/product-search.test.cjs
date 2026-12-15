@@ -48,7 +48,7 @@ test('管理员能翻到第 501 条拼团记录', async () => {
     window: { location: { pathname: '/admin/plugin/1/index.htm' } },
     localStorage: { getItem: () => '' }, clearTimeout, setTimeout,
   };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../public/group-buy-admin.js'), 'utf8'), context);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, './fixtures/legacy-admin.js'), 'utf8'), context);
   await new Promise(resolve => setImmediate(resolve));
   get('cgb-refresh-groups').onclick();
   await new Promise(resolve => setImmediate(resolve));
@@ -89,7 +89,7 @@ test('管理员可用准确 ID 搜到初始 500 条之外的商品并选入白�
     document, fetch, window: { location: { pathname: '/admin/plugin/1/index.htm' }, confirm: () => true },
     localStorage: { getItem: () => '' }, clearTimeout, setTimeout,
   };
-  const source = fs.readFileSync(path.join(__dirname, '../public/group-buy-admin.js'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, './fixtures/legacy-admin.js'), 'utf8');
   vm.runInNewContext(source, context, { filename: 'group-buy-admin.js' });
   await new Promise(resolve => setImmediate(resolve));
   get('cgb-normal-search').value = '1';
@@ -136,7 +136,7 @@ test('已选商品后来隐藏时，管理员仍可移出白名单', async () =>
     window: { location: { pathname: '/admin/plugin/1/index.htm' }, confirm: () => true },
     localStorage: { getItem: () => '' }, clearTimeout, setTimeout,
   };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../public/group-buy-admin.js'), 'utf8'), context);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, './fixtures/legacy-admin.js'), 'utf8'), context);
   await new Promise(resolve => setImmediate(resolve));
   const option = get('cgb-normal-products').children.find(item => item.children.some(child => child.tag === 'input' && child.checked));
   assert.ok(option, '已选隐藏商品仍应显示');
@@ -178,7 +178,7 @@ test('白名单纯新增或顺序变化不提示终止，实际移除才提示',
       window: { location: { pathname: '/admin/plugin/1/index.htm' }, confirm: () => { confirms++; return true; } },
       localStorage: { getItem: () => '' }, clearTimeout, setTimeout,
     };
-    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../public/group-buy-admin.js'), 'utf8'), context);
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, './fixtures/legacy-admin.js'), 'utf8'), context);
     await new Promise(resolve => setImmediate(resolve));
     if (changedId !== null) {
       const option = get('cgb-normal-products').children.find(item => item.children.some(child => child.children.some(title => title.textContent === '商品' + changedId)));
@@ -227,7 +227,7 @@ test('设置未加载完成或加载失败时禁止提交空白名单', async ()
       window: { location: { pathname: '/admin/plugin/1/index.htm' }, confirm: () => true },
       localStorage: { getItem: () => '' }, clearTimeout, setTimeout,
     };
-    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../public/group-buy-admin.js'), 'utf8'), context);
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, './fixtures/legacy-admin.js'), 'utf8'), context);
     await new Promise(resolve => setImmediate(resolve));
     get('cgb-settings-form').submit({ preventDefault() {} });
     await new Promise(resolve => setImmediate(resolve));

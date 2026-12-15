@@ -20,7 +20,7 @@ find . -type f -name '*.php' -not -path './dist/*' -print0 | xargs -0 -n1 php -l
 php tests/money_test.php
 php tests/contract_test.php
 php tools/repository_audit.php
-node --check public/group-buy-admin.js
+node --check public/group-buy-native.js
 node --check public/group-buy-client.js
 php tools/build_release.php
 ```

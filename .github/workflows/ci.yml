@@ -59,7 +59,8 @@ jobs:
         run: |
           node --test tests/product-search.test.cjs
           node --test tests/client-list.test.cjs
-          node --check public/group-buy-admin.js
+          node --check public/group-buy-native.js
+          node --test tests/native-admin.test.cjs
           node --check public/group-buy-client.js
       - name: Template parity
         if: matrix.php == '8.3'
