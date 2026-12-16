@@ -6,7 +6,7 @@
 
 ## 首次安装
 
-下载 [six_group_buy_1.0.0_v10_import.zip](../dist/six_group_buy_1.0.0_v10_import.zip) 和 [SHA-256 校验文件](../dist/SHA256SUMS.txt)。校验后解压到 `public/plugins/`，保留包内目录层级。确认 `public/plugins/addon/six_group_buy/SixGroupBuy.php` 存在。
+下载 [six_group_buy_1.0.0_v10_import.zip](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.0-r2/six_group_buy_1.0.0_v10_import.zip) 和 [SHA-256 校验文件](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.0-r2/SHA256SUMS.txt)。校验后解压到 `public/plugins/`，保留包内目录层级。确认 `public/plugins/addon/six_group_buy/SixGroupBuy.php` 存在。
 
 适用于 V10 10.7.5。普通拼团不需要优惠码插件。
 

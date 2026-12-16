@@ -7,5 +7,6 @@
   "extract_to": "public/plugins/",
   "checksum_file": "SHA256SUMS.txt",
   "archive_time_utc": "2026-12-15T12:00:00Z",
-  "published": false
+  "published": true,
+  "release_tag": "v1.0.0-r2"
 }

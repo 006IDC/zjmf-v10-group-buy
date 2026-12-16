@@ -2,7 +2,7 @@
 
 客户可在会员中心开团、邀请好友参团，成团后按团价下单。支持 3 人、5 人和 10 人团。
 
-[下载 six_group_buy_1.0.0_v10_import.zip](../dist/six_group_buy_1.0.0_v10_import.zip) · [下载校验文件](../dist/SHA256SUMS.txt) · [适用环境](COMPATIBILITY.md)
+[下载 six_group_buy_1.0.0_v10_import.zip](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.0-r2/six_group_buy_1.0.0_v10_import.zip) · [下载校验文件](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.0-r2/SHA256SUMS.txt) · [适用环境](COMPATIBILITY.md)
 
 ## 首次安装
 

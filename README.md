@@ -1,14 +1,16 @@
 # 智简魔方 V10 · 商品拼团
 
-客户可在会员中心开团、邀请好友参团，成团后按团价下单。3 人九折，5 人八折，10 人七折。
+客户从会员中心开团，邀请好友凑满 3 人、5 人或 10 人，成团后回到「我的拼团」按团价下单。商家可指定参加活动的商品。团价只优惠首次开通，遇到会员折扣时取较低价。
 
-**本地候选，尚未发布。** [获取商品拼团 1.0.0 安装包（ZIP）](dist/six_group_buy_1.0.0_v10_import.zip)　[详细安装说明](docs/INSTALLATION.md)　[版本说明](docs/RELEASE-1.0.0.md)
+适用于智简魔方业务系统 V10 10.7.5 全新安装。本包标识为 SixGroupBuy。已安装 CommunityGroupBuy 的站点请勿共装、覆盖或用本包升级，旧团记录不会迁移。
 
-适用于 V10 10.7.5。普通拼团不需要优惠码插件。
+**[下载 GitHub 安装包 1.0.0-r2（ZIP）](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.0-r2/six_group_buy_1.0.0_v10_import.zip)** · [智简魔方应用市场（审核通过后可下载）](https://my.idcsmart.com/shop/shop_detail.html?id=2824) · [安装说明](docs/INSTALLATION.md) · [提交问题](https://github.com/006IDC/zjmf-v10-group-buy/issues/new) · [官网](https://www.006idc.cn/)
+
+本包适用于 V10 10.7.5 全新安装。r2 是本次发行批次，系统内版本号仍为 1.0.0。已有同名插件请勿直接覆盖。
 
 ## 第一次安装
 
-1. 点上面的下载链接，解压 `six_group_buy_1.0.0_v10_import.zip`。本候选尚未上传 GitHub 发行页。
+1. 点上面的下载链接，解压 `six_group_buy_1.0.0_v10_import.zip`。
 2. 找到解压后的 `addon/six_group_buy`，只把 **`six_group_buy` 这个文件夹** 上传到V10 网站根目录下的 `public/plugins/addon/` 下。
 3. 打开 V10 后台的「应用列表」，找到「商品拼团」，点击「安装」，再确认已启用。
 
