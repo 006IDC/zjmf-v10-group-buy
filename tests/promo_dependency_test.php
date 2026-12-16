@@ -28,8 +28,8 @@ namespace think\facade {
         public static function name($table)
         {
             $query = new self;
-            if ($table === 'addon_community_group_buy_member') $query->row = self::$member;
-            elseif ($table === 'addon_community_group_buy_group') $query->row = self::$group;
+            if ($table === 'addon_six_group_buy_member') $query->row = self::$member;
+            elseif ($table === 'addon_six_group_buy_group') $query->row = self::$group;
             else throw new \RuntimeException('Unexpected dependency: ' . $table);
             return $query;
         }
@@ -43,7 +43,7 @@ namespace think\facade {
     }
 }
 namespace {
-    use addon\community_group_buy\model\GroupBuyService as Service;
+    use addon\six_group_buy\model\GroupBuyService as Service;
     use app\home\model\CartModel;
     use app\common\model\ProductModel;
     use think\facade\Db;

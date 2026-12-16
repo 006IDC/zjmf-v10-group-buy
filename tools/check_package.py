@@ -11,8 +11,11 @@ from zipfile import ZipFile
 docs = Path("docs")
 assets = json.loads((docs / "RELEASE-ASSETS.json").read_text())
 tag = assets["version"]
-root = "addon/community_group_buy/"
-entry = root + "CommunityGroupBuy.php"
+release_tag = assets.get("release_tag", tag)
+if release_tag not in (tag, tag + "-r2"):
+    sys.exit("Invalid release revision")
+root = "addon/six_group_buy/"
+entry = root + "SixGroupBuy.php"
 
 
 def check(ok, message):
@@ -22,7 +25,7 @@ def check(ok, message):
 
 check(re.fullmatch(r"v\d+\.\d+\.\d+(-rc\.\d+)?", tag), "Invalid version")
 if os.getenv("GITHUB_REF_TYPE") == "tag":
-    check(os.environ["GITHUB_REF_NAME"] == tag, "Tag differs from release metadata")
+    check(os.environ["GITHUB_REF_NAME"] == release_tag, "Tag differs from release metadata")
 check(assets["prerelease"] is ("-rc." in tag), "Wrong prerelease flag")
 check(assets["extract_to"] == "public/plugins/" and
       assets["install_directory"] == "public/plugins/" + root.rstrip("/"), "Wrong install path")
@@ -57,8 +60,8 @@ def payload(path):
 dist = Path("dist")
 installer = dist / assets["installer"]
 check(installer.parent == dist and installer.suffix == ".zip", "Invalid installer name")
-if not assets["prerelease"]:
-    link = f"https://github.com/006IDC/zjmf-v10-group-buy/releases/download/{tag}/{installer.name}"
+if assets.get("published", False) and not assets["prerelease"]:
+    link = f"https://github.com/006IDC/zjmf-v10-group-buy/releases/download/{release_tag}/{installer.name}"
     check(Path("CHANGELOG.md").read_text().split("## ", 1)[-1].startswith(f"[{tag[1:]}](docs/RELEASE-{tag[1:]}.md)"),
           "Latest changelog entry differs from release metadata")
     for doc in (Path("README.md"), docs / "INSTALLATION.md"):

@@ -26,7 +26,7 @@ namespace think\facade {
         public function limit($offset, $limit) { $this->offset = $offset; $this->limit = $limit; return $this; }
         public function select() { return $this; }
         public function toArray() {
-            if ($this->table !== 'addon_community_group_buy_member') throw new \RuntimeException('Unexpected query');
+            if ($this->table !== 'addon_six_group_buy_member') throw new \RuntimeException('Unexpected query');
             $ids = array_slice(array_values(array_filter(Db::$memberIds, function ($id) {
                 return $id < $this->before;
             })), $this->offset, $this->limit);
@@ -44,7 +44,7 @@ namespace {
     function get_client_id() { return 7; }
     require dirname(__DIR__) . '/lib/Money.php';
     require dirname(__DIR__) . '/model/GroupBuyService.php';
-    $service = \addon\community_group_buy\model\GroupBuyService::class;
+    $service = \addon\six_group_buy\model\GroupBuyService::class;
     \think\facade\Db::$memberIds = range(40, 1);
     $first = $service::memberships();
     if (count($first['list']) !== 20 || !$first['has_more'] || $first['list'][19]['member_id'] !== 21) {

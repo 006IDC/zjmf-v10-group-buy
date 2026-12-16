@@ -8,7 +8,7 @@ namespace think\facade {
 
         public static function execute($sql)
         {
-            if (!preg_match('/^CREATE TABLE IF NOT EXISTS `test_addon_community_group_buy_(group|member)` /', trim($sql), $match)) {
+            if (!preg_match('/^CREATE TABLE IF NOT EXISTS `test_addon_six_group_buy_(group|member)` /', trim($sql), $match)) {
                 throw new \RuntimeException('Unexpected schema write');
             }
             self::$tables[] = $match[1];
@@ -22,10 +22,10 @@ namespace think\facade {
 }
 namespace {
     use think\facade\Db;
-    require __DIR__ . '/../CommunityGroupBuy.php';
+    require __DIR__ . '/../SixGroupBuy.php';
     function config($key) { return 'test_'; }
 
-    $addon = new \addon\community_group_buy\CommunityGroupBuy();
+    $addon = new \addon\six_group_buy\SixGroupBuy();
     foreach (['install', 'upgrade', 'upgrade'] as $step) {
         Db::$tables = [];
         if ($addon->$step() !== true || Db::$tables !== ['group', 'member']) {

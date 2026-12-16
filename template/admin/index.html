@@ -1,52 +1,95 @@
-<title>商品拼团</title>
-<link rel="stylesheet" href="/plugins/addon/community_group_buy/public/group-buy.css?v=1.0.0">
-</head>
-<body>
-<div id="cgb-admin" class="cgb-page">
-  <div id="cgb-message" class="cgb-message" role="status" aria-live="polite" hidden></div>
-  <header class="cgb-hero">
-    <div><span>COMMUNITY · GROUP BUY</span><h1>团购商品与获客补贴</h1><p>后台只决定哪些商品可以拼团；用户在会员中心自行选商品、选3人、5人或10人并发起拼团。</p></div>
-    <div class="cgb-hero-badge"><small>固定成本率</small><strong>65%</strong><span>普通团 9 / 8 / 7 折</span></div>
-  </header>
+<div id="content" class="six-group-buy" v-cloak>
+  <com-config>
+    <t-card class="list-card-container">
+      <t-tabs v-model="tab" @change="changeTab">
+        <t-tab-panel value="settings" label="商品白名单">
 
-  <section id="cgb-stats" class="cgb-stats"></section>
-  <section id="cgb-economics" class="cgb-economics"></section>
-
-  <nav class="cgb-tabs" aria-label="团购管理"><button class="is-active" data-tab="settings">商品白名单</button><button data-tab="groups">拼团记录</button></nav>
-
-  <section class="cgb-panel is-active" data-panel="settings">
-    <form id="cgb-settings-form" class="cgb-settings-layout">
-      <section class="cgb-card">
-        <div class="cgb-section-head"><div><h2>基础拼团白名单</h2><p>只有勾选商品才会出现在用户的发团选择中，用户可自行选3人9折、5人8折或10人7折。</p></div></div>
-        <label class="cgb-search">搜索商品<input id="cgb-normal-search" type="search" placeholder="输入商品名称或 ID"></label>
-        <div id="cgb-normal-products" class="cgb-product-picker" role="group" aria-label="基础拼团白名单"></div>
-      </section>
-
-      <section class="cgb-card cgb-subsidy-card">
-        <div class="cgb-section-head"><div><h2>10人团0.1元基础款</h2><p>这是独立的获客模式：成团后10个人每人首次开通都付0.1元，第二个月起按 V10 正常续费价执行。</p></div><label class="cgb-switch"><input id="cgb-subsidy-enabled" type="checkbox"><span>启用0.1元团</span></label></div>
-        <div class="cgb-warning" role="note"><strong>成本提示</strong><span>开一个0.1元团时会立即按“（基础售价 × 65% − 0.1元）× 10人”预留预算。建议只选没有高配可选项的独立基础款商品。</span></div>
-        <label class="cgb-search">搜索基础款<input id="cgb-subsidy-search" type="search" placeholder="输入商品名称或 ID"></label>
-        <div id="cgb-subsidy-products" class="cgb-product-picker" role="group" aria-label="0.1元基础款白名单"></div>
-        <div class="cgb-form-grid cgb-risk-fields">
-          <label>补贴总预算（元）<input id="cgb-budget" type="number" min="0" step="0.01" value="0"></label>
-          <label>每个用户终身成功享受0.1元次数<input id="cgb-lifetime" type="number" min="1" max="100" value="1"></label>
-          <label>拼团有效时间（分钟）<input id="cgb-group-expire" type="number" min="10" max="43200" value="1440"></label>
-          <label>成团后购买有效时间（分钟）<input id="cgb-claim-expire" type="number" min="10" max="43200" value="1440"></label>
-        </div>
-      </section>
-
-      <section class="cgb-card cgb-save-bar">
-        <div><strong>保存影响</strong><p>从白名单移除商品或关闭0.1元模式，会立即终止相关的未成团并释放预留预算；已成团、已发权益和已有订单不追溯修改。</p></div>
-        <button id="cgb-save" class="cgb-btn is-primary" type="submit">保存白名单与风控设置</button>
-      </section>
-    </form>
-  </section>
-
-  <section class="cgb-panel" data-panel="groups">
-    <section class="cgb-card"><div class="cgb-section-head"><div><h2>拼团与权益记录</h2><p>普通团和0.1元团都在这里查看，价格与风控参数以发团时快照为准。</p></div><button id="cgb-refresh-groups" class="cgb-btn" type="button">刷新</button></div>
-      <div class="cgb-table-wrap"><table><thead><tr><th>团号</th><th>商品</th><th>模式</th><th>进度</th><th>状态</th><th>预留亏损</th><th>成团/截止</th></tr></thead><tbody id="cgb-groups"></tbody></table></div>
-      <div class="cgb-actions"><button id="cgb-groups-prev" class="cgb-btn" type="button">上一页</button><span id="cgb-groups-page" aria-live="polite"></span><button id="cgb-groups-next" class="cgb-btn" type="button">下一页</button></div>
-    </section>
-  </section>
+          <div class="common-header top">
+            <span>基础拼团白名单 · 勾选的商品可发起 3 人、5 人或 10 人团。</span>
+            <t-input style="width:245px" v-model="normalKeyword" placeholder="搜索商品名称或 ID" clearable @input="searchProducts('normal')"></t-input>
+          </div>
+            <t-space v-if="ready" break-line align="center" style="margin:0 0 12px">
+              <t-button v-if="canManage" theme="default" :disabled="saving" @click="selectPage('normal',true)">勾选本页可售商品</t-button>
+              <t-button v-if="canManage" theme="default" :disabled="saving" @click="selectPage('normal',false)">取消本页勾选</t-button>
+              <span>共选 {{normalIds.length}} 款</span>
+              <span v-if="canManage">{{changeText('normal')}}</span>
+            </t-space>
+            <t-table row-key="id" :data="normalProducts" :columns="productColumns" :loading="loading" hover>
+              <template #selected="{row}"><t-checkbox :checked="normalIds.includes(Number(row.id))" :disabled="!canManage || saving || !selectable(row) && !normalIds.includes(Number(row.id))" @change="toggleProduct('normal', row, $event)"></t-checkbox></template>
+              <template #name="{row}">{{row.name}}<small v-if="row.group_name"> · {{row.group_name}}</small></template>
+              <template #price="{row}">¥{{money(row.price)}}</template>
+              <template #status="{row}">{{selectable(row) ? '可售' : (Number(row.hidden) ? '已隐藏' : '免费商品')}}</template>
+            </t-table>
+            <div class="bottom-box"><com-pagination v-if="visibleProducts('normal').length" :total="visibleProducts('normal').length" :limit="productPageSize" :page="normalPage" :page-size-options="[productPageSize]" @page-change="normalPage=$event.current"></com-pagination></div>
+        </t-tab-panel>
+        <t-tab-panel value="subsidy" label="补贴与风控">
+          <div class="common-header top">
+            <t-space align="center"><t-switch :disabled="!canManage || saving" v-model="form.subsidy_enabled"></t-switch><span>启用 10人团0.1元基础款</span></t-space>
+            <t-input style="width:245px" v-model="subsidyKeyword" placeholder="搜索基础款名称或 ID" clearable @input="searchProducts('subsidy')"></t-input>
+          </div>
+          <t-alert style="margin-bottom:16px" theme="warning" message="成团后每人首次开通都付0.1元，续费按 V10 正常价格执行。每团预留预算为基础售价的 65% 减去 0.1 元，再乘以 10 人。"></t-alert>
+            <t-space v-if="ready" break-line align="center" style="margin:0 0 12px">
+              <t-button v-if="canManage" theme="default" :disabled="saving" @click="selectPage('subsidy',true)">勾选本页可售商品</t-button>
+              <t-button v-if="canManage" theme="default" :disabled="saving" @click="selectPage('subsidy',false)">取消本页勾选</t-button>
+              <span>共选 {{subsidyIds.length}} 款</span>
+              <span v-if="canManage">{{changeText('subsidy')}}</span>
+            </t-space>
+            <t-table row-key="id" :data="subsidyProducts" :columns="subsidyColumns" :loading="loading" hover>
+              <template #selected="{row}"><t-checkbox :checked="subsidyIds.includes(Number(row.id))" :disabled="!canManage || saving || !selectable(row) && !subsidyIds.includes(Number(row.id))" @change="toggleProduct('subsidy', row, $event)"></t-checkbox></template>
+              <template #name="{row}">{{row.name}}<small v-if="row.group_name"> · {{row.group_name}}</small></template>
+              <template #price="{row}">¥{{money(row.price)}}</template>
+              <template #loss="{row}">¥{{money(row.subsidy_group_loss)}}</template>
+              <template #status="{row}">{{selectable(row) ? '可售' : (Number(row.hidden) ? '已隐藏' : '免费商品')}}</template>
+            </t-table>
+            <div class="bottom-box"><com-pagination v-if="visibleProducts('subsidy').length" :total="visibleProducts('subsidy').length" :limit="productPageSize" :page="subsidyPage" :page-size-options="[productPageSize]" @page-change="subsidyPage=$event.current"></com-pagination></div>
+            <t-form label-width="225px" style="margin-top:16px">
+              <t-form-item label="补贴总预算（元）"><t-input-number :disabled="!canManage || saving" v-model="form.subsidy_budget" :min="0" :decimal-places="2"></t-input-number></t-form-item>
+              <t-form-item label="每个用户终身成功享受次数"><t-input-number :disabled="!canManage || saving" v-model="form.subsidy_lifetime_limit" :min="1" :max="100"></t-input-number></t-form-item>
+              <t-form-item label="拼团有效时间（分钟）"><t-input-number :disabled="!canManage || saving" v-model="form.group_expire_minutes" :min="10" :max="43200"></t-input-number></t-form-item>
+              <t-form-item label="成团后购买有效时间（分钟）"><t-input-number :disabled="!canManage || saving" v-model="form.claim_expire_minutes" :min="10" :max="43200"></t-input-number></t-form-item>
+            </t-form>
+        </t-tab-panel>
+        <t-tab-panel value="groups" label="拼团记录">
+          <div class="common-header top"><t-button theme="default" @click="loadGroups(true)">刷新</t-button></div>
+          <t-table row-key="group_no" :data="groups" :columns="groupColumns" :loading="groupsLoading" hover>
+            <template #product="{row}">#{{row.product_id}} {{row.product_name || '-'}}</template>
+            <template #status="{row}">{{({gathering:'拼团中',success:'已成团',expired:'已过期',cancelled:'已取消',failed:'未成团'})[row.status]||row.status}}</template>
+            <template #progress="{row}">{{row.joined_count}}/{{row.target_size}}</template>
+            <template #loss="{row}">¥{{money(row.reserved_loss)}}</template>
+            <template #time="{row}">{{date(row.success_time || row.expire_time)}}</template>
+          </t-table>
+            <div class="bottom-box"><com-pagination v-if="groupsCount" :total="groupsCount" :limit="groupsLimit" :page="groupsPage" :page-size-options="[groupsLimit]" @page-change="changeGroupsPage"></com-pagination></div>
+        </t-tab-panel>
+        <t-tab-panel value="overview" label="拼团概览">
+      <t-card title="拼团概览" :bordered="false">
+        <p>基础拼团商品 {{dashboard.normal_products || 0}} · 0.1 元基础款 {{dashboard.subsidy_products || 0}} · 拼团中 {{dashboard.gathering_groups || 0}} · 已成团 {{dashboard.success_groups || 0}} · 已付款成员 {{dashboard.paid_members || 0}}</p>
+        <p>预留补贴 ¥{{money(dashboard.reserved_loss)}} / 总预算 ¥{{money(dashboard.subsidy_budget)}}</p>
+        <p v-for="plan in (dashboard.economics && dashboard.economics.plans || [])" :key="plan.target_size">{{plan.target_size}} 人团 {{plan.display_discount}} · 按售价计毛利 {{(Number(plan.gross_profit_bps_of_list) / 100).toFixed(0)}}% · 按收入计毛利率 {{(Number(plan.gross_margin_bps_of_revenue) / 100).toFixed(2)}}%</p>
+      </t-card>
+        </t-tab-panel>
+      </t-tabs>
+      <div v-if="tab==='settings'||tab==='subsidy'" class="common-header top">
+        <t-space break-line align="center">
+          <t-button v-if="canManage" :loading="saving" :disabled="!ready" @click="saveSettings">保存白名单与风控设置</t-button>
+          <div v-if="canManage && ready" style="width:100%">
+            <div v-for="mode in ['normal','subsidy']" :key="mode" style="overflow-wrap:anywhere">
+              <p v-if="changeList(mode).added.length">{{mode==='normal'?'基础':'补贴'}}新增 · {{changeList(mode).added.join('、')}}</p>
+              <p v-if="changeList(mode).removed.length">{{mode==='normal'?'基础':'补贴'}}移出 · {{changeList(mode).removed.join('、')}}</p>
+            </div>
+          </div>
+          <span v-if="canManage"><strong>保存影响</strong>　两个页签一起保存。移出商品或停用补贴会终止对应未成团并释放预留预算。</span>
+          <span v-else>当前角色仅可查看。</span>
+        </t-space>
+      </div>
+    </t-card>
+    <t-dialog header="确认调整白名单" theme="warning" :visible.sync="removing" :close-on-overlay-click="false" @confirm="confirmRemoval">
+      <div v-for="mode in ['normal','subsidy']" :key="mode" style="overflow-wrap:anywhere">
+        <p>{{changeText(mode)}}</p>
+        <p v-if="changeList(mode).removed.length">移出 {{changeList(mode).removed.join('、')}}</p>
+      </div>
+      <p v-if="original && Number(original.subsidy_enabled) && !form.subsidy_enabled">将停用补贴。</p>
+      移出商品或关闭补贴后，对应的未成团将终止，已成团权益不受影响。确定保存吗？
+    </t-dialog>
+  </com-config>
 </div>
-<script src="/plugins/addon/community_group_buy/public/group-buy-admin.js?v=1.0.0"></script>
+<script src="/plugins/addon/six_group_buy/public/group-buy-native.js?v=1.0.0"></script>

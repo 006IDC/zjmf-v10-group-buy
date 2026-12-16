@@ -2,8 +2,8 @@
 
 ## 版本与源码
 
-- [ ] `CommunityGroupBuy.php`、静态资源版本、README 和 CHANGELOG 使用同一语义版本。
-- [ ] 身份仍为 `addon / CommunityGroupBuy / community_group_buy`。
+- [ ] `SixGroupBuy.php`、静态资源版本、README 和 CHANGELOG 使用同一语义版本。
+- [ ] 身份仍为 `addon / SixGroupBuy / six_group_buy`。
 - [ ] 仓库没有真实域名、IP、服务器资料、凭据、密钥、客户数据、V10 本体或构建产物。
 - [ ] 文档中的示例域名只使用 `example.com`。
 - [ ] GitHub Actions 固定到经过核对的完整提交 SHA。
@@ -24,7 +24,7 @@
 ## 发布包
 
 - [ ] 运行 `php tools/build_release.php` 生成 V10 导入包。
-- [ ] 导入包只有一个 `community_group_buy/` 根目录和清单中的 20 个运行文件。
+- [ ] 导入包只有一个 `six_group_buy/` 根目录和清单中的 20 个运行文件。
 - [ ] 包内没有 `.DS_Store`、`__MACOSX`、文档、测试、CI、密钥或服务器资料。
 - [ ] 在空目录解压并逐文件核对 SHA-256。
 - [ ] 运行 `php tools/build_source_archive.php` 生成 GitHub 源码归档。
@@ -32,7 +32,7 @@
 
 ## GitHub
 
-- [ ] 使用 `community_group_buy` 目录作为仓库根目录，不上传整个本地工作区。
+- [ ] 使用 `six_group_buy` 目录作为仓库根目录，不上传整个本地工作区。
 - [ ] 启用 Private vulnerability reporting 和分支保护，要求 CI 通过后合并。
 - [ ] 按 `docs/RELEASE-ASSETS.json` 中的版本创建标签并核对自动生成的 Release。
 - [ ] Release 附件上传 `_v10_import.zip` 和 SHA-256。

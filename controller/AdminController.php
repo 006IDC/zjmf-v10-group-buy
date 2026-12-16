@@ -1,8 +1,8 @@
 <?php
 
-namespace addon\community_group_buy\controller;
+namespace addon\six_group_buy\controller;
 
-use addon\community_group_buy\model\GroupBuyService;
+use addon\six_group_buy\model\GroupBuyService;
 use app\event\controller\PluginAdminBaseController;
 
 class AdminController extends PluginAdminBaseController

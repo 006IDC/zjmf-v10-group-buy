@@ -32,7 +32,7 @@ namespace think\facade {
     }
 }
 namespace {
-    use addon\community_group_buy\model\GroupBuyService;
+    use addon\six_group_buy\model\GroupBuyService;
     use think\facade\Db;
     function get_client_id() { return 7; }
     require dirname(__DIR__) . '/lib/Money.php';

@@ -3,12 +3,12 @@
 ## 稳定身份
 
 - 模块：`addon`
-- 插件名：`CommunityGroupBuy`
-- 目录：`community_group_buy`
-- 入口：`CommunityGroupBuy.php / CommunityGroupBuy`
-- namespace：`addon\community_group_buy`
-- 用户端接口前缀：`/console/v1/community_group_buy`
-- 管理端接口前缀：`/{后台目录}/v1/community_group_buy`
+- 插件名：`SixGroupBuy`
+- 目录：`six_group_buy`
+- 入口：`SixGroupBuy.php / SixGroupBuy`
+- namespace：`addon\six_group_buy`
+- 用户端接口前缀：`/console/v1/six_group_buy`
+- 管理端接口前缀：`/{后台目录}/v1/six_group_buy`
 
 目录、入口类、`$info.name`、namespace 和路由 `_plugin` 可按 V10 命名规则稳定互转。身份发布后不可改名。
 
@@ -27,7 +27,7 @@
 
 | 层 | 文件 | 职责 |
 | --- | --- | --- |
-| 生命周期与 Hook | `CommunityGroupBuy.php` | 安装、升级、卸载、Hook、幂等迁移 |
+| 生命周期与 Hook | `SixGroupBuy.php` | 安装、升级、卸载、Hook、幂等迁移 |
 | 管理接口 | `controller/AdminController.php` | 后台读取和单接口配置保存 |
 | 用户接口 | `controller/clientarea/IndexController.php` | 用户概览、发团、参团、详情和分享 |
 | 业务服务 | `model/GroupBuyService.php` | 定价、白名单、事务、订单与公开 DTO |

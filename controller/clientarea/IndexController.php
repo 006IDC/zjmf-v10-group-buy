@@ -1,8 +1,8 @@
 <?php
 
-namespace addon\community_group_buy\controller\clientarea;
+namespace addon\six_group_buy\controller\clientarea;
 
-use addon\community_group_buy\model\GroupBuyService;
+use addon\six_group_buy\model\GroupBuyService;
 use app\event\controller\PluginBaseController;
 
 class IndexController extends PluginBaseController

@@ -10,7 +10,7 @@
       && createControl.getAttribute('data-cgb-bound') === '1') return;
     root.setAttribute('data-booted', '1.0.0');
 
-    var apiBase = '/console/v1/community_group_buy';
+    var apiBase = '/console/v1/six_group_buy';
     var inviteParam = new URLSearchParams(window.location.search).get('join_group');
     var inviteTarget = /^\d+$/.test(inviteParam || '') ? Number(inviteParam) : 0;
     var state = {

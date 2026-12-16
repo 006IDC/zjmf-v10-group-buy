@@ -22,12 +22,12 @@ function excludesContract($text, $needle, $label)
     }
 }
 
-$entry = file_get_contents($root . '/CommunityGroupBuy.php');
+$entry = file_get_contents($root . '/SixGroupBuy.php');
 $service = file_get_contents($root . '/model/GroupBuyService.php');
 $routes = file_get_contents($root . '/route.php');
 $adminController = file_get_contents($root . '/controller/AdminController.php');
 $clientController = file_get_contents($root . '/controller/clientarea/IndexController.php');
-$adminScript = file_get_contents($root . '/public/group-buy-admin.js');
+$adminScript = file_get_contents($root . '/public/group-buy-native.js');
 $clientScript = file_get_contents($root . '/public/group-buy-client.js');
 $adminTemplate = file_get_contents($root . '/template/admin/index.html');
 $clientTemplate = file_get_contents($root . '/template/clientarea/index.html');
@@ -39,27 +39,27 @@ foreach (['install', 'upgrade', 'uninstall', 'orderPaid',
              'afterOrderRefund', 'afterOrderCancel', 'afterOrderDeleteBeforeCommit', 'minuteCron'] as $method) {
     containsContract($entry, 'public function ' . $method . '(', 'V10 生命周期/Hook');
 }
-containsContract($entry, "'name' => 'CommunityGroupBuy'", '稳定插件标识');
+containsContract($entry, "'name' => 'SixGroupBuy'", '稳定插件标识');
 $releaseVersion = substr(json_decode(file_get_contents(__DIR__ . '/../docs/RELEASE-ASSETS.json'), true)['version'], 1);
 containsContract($entry, "'version' => '{$releaseVersion}'", '插件版本');
 containsContract($entry, "'author' => '006IDC'", '唯一作者');
 excludesContract($entry, 'PromoCode', '安装升级不能依赖优惠码');
 excludesContract($service, 'createNativePromoCode', '成团不能再发官方券');
 containsContract($entry, 'CREATE TABLE IF NOT EXISTS', '幂等迁移');
-containsContract($entry, 'addon_community_group_buy_group', '团表');
-containsContract($entry, 'addon_community_group_buy_member', '成员表');
-excludesContract($entry, 'CREATE TABLE IF NOT EXISTS `{$p}addon_community_group_buy_campaign', '新安装不得创建活动表');
+containsContract($entry, 'addon_six_group_buy_group', '团表');
+containsContract($entry, 'addon_six_group_buy_member', '成员表');
+excludesContract($entry, 'CREATE TABLE IF NOT EXISTS `{$p}addon_six_group_buy_campaign', '新安装不得创建活动表');
 excludesContract($entry, 'ALTER TABLE', '全新安装无需兼容旧表结构');
-excludesContract($entry, 'addon_community_group_buy_campaign', '独立开源身份不读取历史活动表');
-excludesContract($entry, 'addon_community_group_buy_audit', '独立开源身份不读取历史审计表');
+excludesContract($entry, 'addon_six_group_buy_campaign', '独立开源身份不读取历史活动表');
+excludesContract($entry, 'addon_six_group_buy_audit', '独立开源身份不读取历史审计表');
 
 foreach (["Route::post('group'", "Route::post('group/:id/join'", "Route::get('group/:id/share'", "Route::get('settings'", "Route::put('settings'",
              'CheckHome::class', 'CheckAdmin::class', 'ParamFilter::class', 'RejectRepeatRequest::class',
 ] as $contract) {
     containsContract($routes, $contract, '路由与中间件');
 }
-containsContract($routes, "Route::group('console/v1/community_group_buy'", '用户接口唯一前缀');
-containsContract($routes, "Route::group(DIR_ADMIN . '/v1/community_group_buy'", '后台动态目录与唯一前缀');
+containsContract($routes, "Route::group('console/v1/six_group_buy'", '用户接口唯一前缀');
+containsContract($routes, "Route::group(DIR_ADMIN . '/v1/six_group_buy'", '后台动态目录与唯一前缀');
 foreach (['campaign', 'saveCampaign', 'campaignStatus'] as $legacyRoute) {
     excludesContract($routes, $legacyRoute, '路由不得保留后台活动模型');
     excludesContract($adminController, $legacyRoute, '后台控制器不得保留活动模型');
@@ -90,14 +90,14 @@ containsContract($service, '->updateAmount(', '原生订单调价');
 excludesContract($entry . $service, "'status' => 'prepared'", '不保留旧券准备态');
 containsContract($service, '->lock(true)', '并发行锁');
 excludesContract($entry . $service, 'hook_order', '拼团不得改写宿主插件排序');
-excludesContract($service, "'type' => 'addon_community_group_buy'", '拼团不得重复制单调价');
+excludesContract($service, "'type' => 'addon_six_group_buy'", '拼团不得重复制单调价');
 excludesContract($service, "'pay_time' =>", '付款时间归宿主处理');
 containsContract($service, "'request_key'", '发团幂等唯一键');
 containsContract($service, "\$order['type'] !== 'new'", '仅新购');
 containsContract($service, "!empty(\$config['promo_code'])", '购物车团价不叠加优惠码');
 containsContract($service, 'Money::min($current, $target)', '不与已有更低优惠叠加');
 containsContract($service, 'subsidy_reference_price', '0.1 元基础配置价格上限');
-containsContract($service, "active_log('CommunityGroupBuy ", '运行时官方审计日志');
+containsContract($service, "active_log('SixGroupBuy ", '运行时官方审计日志');
 containsContract($service, "'/plugin/' . (int) \$plugin['id'] . '/index.htm?join_group='", '动态插件上车链接');
 containsContract($service, "QRcode::text", '复用 V10 官方二维码矩阵');
 containsContract($service, "p.hidden as product_hidden", '分享前商品可见性校验');
@@ -108,7 +108,7 @@ containsContract($service, 'public static function publicExceptionMessage', '公
 containsContract($service, "configuration('clientarea_url')", '可信会员中心分享域名');
 containsContract($service, "->where('client_id', \$clientId)->whereIn('group_id', \$groupIds)->column('group_id')", '参团状态批量查询');
 excludesContract($service, "return '用户 #' . (int) \$member['client_id']", '匿名展示不得回退暴露客户 ID');
-excludesContract($service, 'addon_community_group_buy_campaign', '运行时不得依赖活动表');
+excludesContract($service, 'addon_six_group_buy_campaign', '运行时不得依赖活动表');
 excludesContract($service, 'normal_promo_code_id', '运行时成员表不得保留双码');
 excludesContract($service, 'subsidy_promo_code_id', '运行时成员表不得保留双码');
 
@@ -157,7 +157,7 @@ if (file_get_contents($root . '/template/clientarea/pc/default/index.html') !== 
 }
 
 $zhCn = require $root . '/lang/zh-cn.php';
-if (($zhCn['nav_plugin_addon_community_group_buy'] ?? '') !== '商品拼团') {
+if (($zhCn['nav_plugin_addon_six_group_buy'] ?? '') !== '商品拼团') {
     failContract('后台导航语言键缺失或文案错误');
 }
 

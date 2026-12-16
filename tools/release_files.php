@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'CommunityGroupBuy.php',
+    'SixGroupBuy.php',
     'auth.php',
     'auth_clientarea.php',
     'controller/AdminController.php',
@@ -11,7 +11,7 @@ return [
     'lang/zh-hk.php',
     'lib/Money.php',
     'model/GroupBuyService.php',
-    'public/group-buy-admin.js',
+    'public/group-buy-native.js',
     'public/group-buy-client.js',
     'public/group-buy.css',
     'route.php',
