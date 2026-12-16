@@ -3,9 +3,9 @@
 return [
     'clientarea_auth_six_group_buy_quote' => 'View group price',
     'clientarea_auth_six_group_buy_checkout' => 'Place a group order',
-    'nav_plugin_addon_six_group_buy' => 'COMMUNITY Group Buy',
+    'nav_plugin_addon_six_group_buy' => 'Six Group Buy',
     'nav_plugin_addon_six_group_buy_clientarea' => 'Group Buy',
-    'auth_six_group_buy' => 'COMMUNITY Group Buy',
+    'auth_six_group_buy' => 'Six Group Buy',
     'auth_six_group_buy_view' => 'View group buys',
     'auth_six_group_buy_manage' => 'Manage group buys',
     'clientarea_auth_six_group_buy' => 'Group Buy',

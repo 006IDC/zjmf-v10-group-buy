@@ -2,13 +2,13 @@
 
 客户可在会员中心开团、邀请好友参团，成团后按团价下单。3 人九折，5 人八折，10 人七折。
 
-**本地候选，尚未发布。** [获取商品拼团 1.0.0 安装包（ZIP）](dist/six_group_buy_1.0.0_v10_import.zip)**　[详细安装说明](docs/INSTALLATION.md)　[版本说明](docs/RELEASE-1.0.0.md)
+**本地候选，尚未发布。** [获取商品拼团 1.0.0 安装包（ZIP）](dist/six_group_buy_1.0.0_v10_import.zip)　[详细安装说明](docs/INSTALLATION.md)　[版本说明](docs/RELEASE-1.0.0.md)
 
 适用于 V10 10.7.5。普通拼团不需要优惠码插件。
 
 ## 第一次安装
 
-1. 点上面的下载链接，解压 `six_group_buy_1.0.0_v10_import.zip`。如果从 GitHub 发行页下载，选同名文件，跳过 GitHub 自动生成的 Source code 压缩包。
+1. 点上面的下载链接，解压 `six_group_buy_1.0.0_v10_import.zip`。本候选尚未上传 GitHub 发行页。
 2. 找到解压后的 `addon/six_group_buy`，只把 **`six_group_buy` 这个文件夹** 上传到V10 网站根目录下的 `public/plugins/addon/` 下。
 3. 打开 V10 后台的「应用列表」，找到「商品拼团」，点击「安装」，再确认已启用。
 
