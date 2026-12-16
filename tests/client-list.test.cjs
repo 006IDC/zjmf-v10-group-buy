@@ -42,7 +42,7 @@ test('我的拼团插入新记录后，加载更多不重复且不漏最后一�
   const urls = [];
   const fetch = async url => {
     urls.push(url);
-    const data = url.endsWith('/community_group_buy')
+    const data = url.endsWith('/six_group_buy')
       ? { products: { normal: [], subsidy: [] }, rules: {}, open_groups: [], open_groups_count: 0,
         memberships: Array.from({ length: 20 }, (_, i) => member(40 - i)), memberships_count: 40,
         memberships_has_more: true }
@@ -61,7 +61,7 @@ test('大厅前页团移除后，仍从末条编号继续加载', async () => {
   const urls = [];
   const fetch = async url => {
     urls.push(url);
-    const data = url.endsWith('/community_group_buy')
+    const data = url.endsWith('/six_group_buy')
       ? { products: { normal: [], subsidy: [] }, rules: {}, memberships: [], memberships_count: 0,
         open_groups: Array.from({ length: 20 }, (_, i) => group(40 - i)), open_groups_count: 40,
         open_groups_has_more: true }

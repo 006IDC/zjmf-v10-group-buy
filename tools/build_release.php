@@ -2,7 +2,7 @@
 <?php
 
 $root = dirname(__DIR__);
-$slug = 'community_group_buy';
+$slug = 'six_group_buy';
 $files = require __DIR__ . '/release_files.php';
 
 function releaseFail($message)
@@ -14,7 +14,7 @@ function releaseFail($message)
 if (!extension_loaded('zip')) {
     releaseFail('需要 PHP Zip 扩展');
 }
-$entry = (string) file_get_contents($root . '/CommunityGroupBuy.php');
+$entry = (string) file_get_contents($root . '/SixGroupBuy.php');
 if (preg_match("/['\"]version['\"]\s*=>\s*['\"]([0-9]+\.[0-9]+\.[0-9]+(?:-rc\.[0-9]+)?)['\"]/", $entry, $match) !== 1) {
     releaseFail('无法读取插件版本');
 }
@@ -70,7 +70,7 @@ try {
             releaseFail('无法设置发布元数据：' . $relative);
         }
     }
-    $index = 'addon/community_group_buy/v10-manifest.json';
+    $index = 'addon/six_group_buy/v10-manifest.json';
     $body = json_encode(['version' => $version, 'files' => $expected], JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n";
     $tmp = tmpfile();
     $path = stream_get_meta_data($tmp)['uri'];

@@ -1,8 +1,8 @@
 <?php
 
-namespace addon\community_group_buy\model;
+namespace addon\six_group_buy\model;
 
-use addon\community_group_buy\lib\Money;
+use addon\six_group_buy\lib\Money;
 use app\common\model\OrderItemModel;
 use app\common\model\OrderModel;
 use app\common\model\ProductModel;
@@ -24,11 +24,11 @@ final class GroupBuyService
             'normal_products' => count($settings['normal_product_ids']),
             'subsidy_products' => count($settings['subsidy_product_ids']),
             'subsidy_enabled' => $settings['subsidy_enabled'],
-            'gathering_groups' => (int) Db::name('addon_community_group_buy_group')->where('status', 'gathering')->where('expire_time', '>', time())->count(),
-            'success_groups' => (int) Db::name('addon_community_group_buy_group')->where('status', 'success')->count(),
-            'paid_members' => (int) Db::name('addon_community_group_buy_member')->where('status', 'used')->count(),
-            'subsidy_members' => (int) Db::name('addon_community_group_buy_member')->alias('m')
-                ->join('addon_community_group_buy_group g', 'g.id=m.group_id')
+            'gathering_groups' => (int) Db::name('addon_six_group_buy_group')->where('status', 'gathering')->where('expire_time', '>', time())->count(),
+            'success_groups' => (int) Db::name('addon_six_group_buy_group')->where('status', 'success')->count(),
+            'paid_members' => (int) Db::name('addon_six_group_buy_member')->where('status', 'used')->count(),
+            'subsidy_members' => (int) Db::name('addon_six_group_buy_member')->alias('m')
+                ->join('addon_six_group_buy_group g', 'g.id=m.group_id')
                 ->where('g.mode', 'subsidy')->where('m.reserved_loss', '>', 0)->count(),
             'reserved_loss' => self::reservedLoss(),
             'subsidy_budget' => $settings['subsidy_budget'],
@@ -140,7 +140,7 @@ final class GroupBuyService
     {
         $page = max(1, min(1000000, (int) ($param['page'] ?? 1)));
         $limit = max(1, min(100, (int) ($param['limit'] ?? ($clientView ? 20 : 50))));
-        $query = Db::name('addon_community_group_buy_group')->alias('g')
+        $query = Db::name('addon_six_group_buy_group')->alias('g')
             ->leftJoin('product p', 'p.id=g.product_id')
             ->field('g.*,p.name as product_name,p.hidden as product_hidden');
         $now = time();
@@ -205,7 +205,7 @@ final class GroupBuyService
         $joinedGroupIds = [];
         if ($clientView && $clientId > 0 && !empty($list)) {
             $groupIds = array_map('intval', array_column($list, 'id'));
-            foreach (Db::name('addon_community_group_buy_member')
+            foreach (Db::name('addon_six_group_buy_member')
                          ->where('client_id', $clientId)->whereIn('group_id', $groupIds)->column('group_id') as $groupId) {
                 $joinedGroupIds[(int) $groupId] = true;
             }
@@ -223,7 +223,7 @@ final class GroupBuyService
 
     public static function groupDetail($id, $clientView = false)
     {
-        $group = Db::name('addon_community_group_buy_group')->alias('g')
+        $group = Db::name('addon_six_group_buy_group')->alias('g')
             ->leftJoin('product p', 'p.id=g.product_id')
             ->where('g.id', (int) $id)->field('g.*,p.name as product_name,p.hidden as product_hidden')->find();
         if (empty($group)) {
@@ -231,7 +231,7 @@ final class GroupBuyService
         }
         if ($clientView) {
             $clientId = self::clientId();
-            $isMember = $clientId > 0 && Db::name('addon_community_group_buy_member')
+            $isMember = $clientId > 0 && Db::name('addon_six_group_buy_member')
                 ->where('group_id', (int) $id)->where('client_id', $clientId)->count() > 0;
             $settings = self::settings();
             $mode = (string) $group['mode'];
@@ -246,7 +246,7 @@ final class GroupBuyService
             }
             $group['joined_by_me'] = $isMember;
         }
-        $members = Db::name('addon_community_group_buy_member')->alias('m')
+        $members = Db::name('addon_six_group_buy_member')->alias('m')
             ->leftJoin('client cl', 'cl.id=m.client_id')
             ->leftJoin('order o', 'o.id=m.order_id')
             ->where('m.group_id', (int) $id)
@@ -284,7 +284,7 @@ final class GroupBuyService
      */
     public static function shareInfo($id, $origin)
     {
-        $group = Db::name('addon_community_group_buy_group')->alias('g')
+        $group = Db::name('addon_six_group_buy_group')->alias('g')
             ->leftJoin('product p', 'p.id=g.product_id')
             ->where('g.id', (int) $id)
             ->field('g.*,p.name as product_name,p.hidden as product_hidden')->find();
@@ -386,14 +386,14 @@ final class GroupBuyService
         $clientId = self::clientId();
         $page = max(1, min(1000000, (int) ($param['page'] ?? 1)));
         $limit = max(1, min(100, (int) ($param['limit'] ?? 20)));
-        $query = Db::name('addon_community_group_buy_member')->alias('m')
+        $query = Db::name('addon_six_group_buy_member')->alias('m')
             ->where('m.client_id', $clientId);
         if (isset($param['member_id'])) {
             $query->where('m.id', (int) filter_var($param['member_id'], FILTER_VALIDATE_INT));
         }
         $count = (int) (clone $query)->count();
         $now = time();
-        $query->leftJoin('addon_community_group_buy_group g', 'g.id=m.group_id')
+        $query->leftJoin('addon_six_group_buy_group g', 'g.id=m.group_id')
             ->leftJoin('product p', 'p.id=g.product_id')
             ->field('m.*,g.group_no,g.product_id,g.mode,g.target_size,g.joined_count,g.status as group_status,g.price_rate_bps,g.expire_time as group_expire_time,g.claim_expire_time,p.name as product_name');
         $beforeId = max(0, (int) ($param['before_id'] ?? 0));
@@ -445,7 +445,7 @@ final class GroupBuyService
                 $product = self::assertEligibleProduct((int) $productId, $mode, $settings);
                 $requestKey = self::requestKey($clientId, $requestId);
                 if ($requestKey !== '') {
-                    $existing = Db::name('addon_community_group_buy_group')->where('request_key', $requestKey)->find();
+                    $existing = Db::name('addon_six_group_buy_group')->where('request_key', $requestKey)->find();
                     if (!empty($existing)) {
                         if ((int) $existing['leader_client_id'] !== $clientId) {
                             throw new \DomainException('请求标识已被使用，请刷新后重试');
@@ -471,7 +471,7 @@ final class GroupBuyService
                         throw new \DomainException('0.1元团补贴预算不足，请选择普通拼团');
                     }
                 }
-                $groupId = (int) Db::name('addon_community_group_buy_group')->insertGetId([
+                $groupId = (int) Db::name('addon_six_group_buy_group')->insertGetId([
                     'group_no' => self::groupNumber(), 'request_key' => $requestKey !== '' ? $requestKey : null,
                     'leader_client_id' => $clientId, 'product_id' => (int) $product['id'], 'mode' => $mode,
                     'target_size' => $targetSize, 'joined_count' => 1, 'price_rate_bps' => $rate,
@@ -481,7 +481,7 @@ final class GroupBuyService
                     'status' => 'gathering', 'expire_time' => $now + ($settings['group_expire_minutes'] * 60),
                     'success_time' => 0, 'claim_expire_time' => 0, 'create_time' => $now, 'update_time' => $now,
                 ]);
-                $memberId = (int) Db::name('addon_community_group_buy_member')->insertGetId([
+                $memberId = (int) Db::name('addon_six_group_buy_member')->insertGetId([
                     'group_id' => $groupId, 'client_id' => $clientId, 'role' => 'leader', 'join_order' => 1,
                     'status' => 'joined', 'reserved_loss' => '0.00', 'create_time' => $now, 'update_time' => $now,
                 ]);
@@ -505,18 +505,18 @@ final class GroupBuyService
         }
         try {
             $data = Db::transaction(function () use ($groupId, $clientId) {
-                $candidate = Db::name('addon_community_group_buy_group')->where('id', (int) $groupId)->find();
+                $candidate = Db::name('addon_six_group_buy_group')->where('id', (int) $groupId)->find();
                 if (empty($candidate)) {
                     throw new \DomainException('该拼团不存在');
                 }
                 $plugin = self::pluginRow(true);
                 $settings = self::decodeSettings($plugin['config'] ?? '');
                 self::lockClient($clientId);
-                $group = Db::name('addon_community_group_buy_group')->where('id', (int) $groupId)->lock(true)->find();
+                $group = Db::name('addon_six_group_buy_group')->where('id', (int) $groupId)->lock(true)->find();
                 if (empty($group)) {
                     throw new \DomainException('该拼团不存在');
                 }
-                $existing = Db::name('addon_community_group_buy_member')
+                $existing = Db::name('addon_six_group_buy_member')
                     ->where('group_id', (int) $group['id'])->where('client_id', $clientId)->find();
                 if (!empty($existing)) {
                     return self::groupResult($group);
@@ -529,19 +529,19 @@ final class GroupBuyService
                 if ((string) $group['mode'] === 'subsidy') {
                     self::assertSubsidyLifetime($clientId, $settings['subsidy_lifetime_limit']);
                 }
-                $currentCount = (int) Db::name('addon_community_group_buy_member')
+                $currentCount = (int) Db::name('addon_six_group_buy_member')
                     ->where('group_id', (int) $group['id'])->lock(true)->count();
                 if ($currentCount >= (int) $group['target_size']) {
                     throw new \DomainException('该拼团已满员');
                 }
                 $joinOrder = $currentCount + 1;
                 $now = time();
-                $memberId = (int) Db::name('addon_community_group_buy_member')->insertGetId([
+                $memberId = (int) Db::name('addon_six_group_buy_member')->insertGetId([
                     'group_id' => (int) $group['id'], 'client_id' => $clientId, 'role' => 'member',
                     'join_order' => $joinOrder, 'status' => 'joined', 'reserved_loss' => '0.00',
                     'create_time' => $now, 'update_time' => $now,
                 ]);
-                Db::name('addon_community_group_buy_group')->where('id', (int) $group['id'])->update([
+                Db::name('addon_six_group_buy_group')->where('id', (int) $group['id'])->update([
                     'joined_count' => $joinOrder, 'update_time' => $now,
                 ]);
                 self::audit('member_joined', (int) $group['id'], $memberId, $clientId, 0, 'client', $clientId);
@@ -589,19 +589,19 @@ final class GroupBuyService
     // Only inspect terminal changes. Ordinary open orders must not fill the batch.
     public static function reconcileOrders()
     {
-        $ids = Db::name('addon_community_group_buy_member')->alias('m')
+        $ids = Db::name('addon_six_group_buy_member')->alias('m')
             ->join('order o', 'o.id=m.order_id AND o.client_id=m.client_id')
             ->where('o.type', 'new')->where('o.is_recycle', 0)
             ->whereRaw("((m.status='locked' AND (o.status='Paid' OR o.pay_time>0))
                 OR (m.status IN ('locked','used') AND (o.status='Refunded' OR o.refund_amount>0)))")
             ->order('m.id')->limit(100)->column('m.order_id');
-        $cancelled = Db::name('addon_community_group_buy_member')->alias('m')
+        $cancelled = Db::name('addon_six_group_buy_member')->alias('m')
             ->join('order o', 'o.id=m.order_id AND o.client_id=m.client_id')
             ->leftJoin('order_tmp p', 'p.order_id=o.id')->leftJoin('transaction t', 't.order_id=o.id')
             ->where('m.status', 'locked')->where('o.status', 'Cancelled')->where('o.type', 'new')
             ->where('o.is_recycle', 0)->where('o.pay_time', 0)->where('o.credit', '0.00')
             ->whereNull('p.id')->whereNull('t.id')->order('m.id')->limit(100)->column('m.order_id');
-        $missing = Db::name('addon_community_group_buy_member')->alias('m')
+        $missing = Db::name('addon_six_group_buy_member')->alias('m')
             ->leftJoin('order o', 'o.id=m.order_id')->where('m.status', 'locked')->whereNull('o.id')
             ->where('m.order_id', '>', 0)->where('m.expire_time', '<=', time())
             ->order('m.id')->limit(100)->column('m.order_id');
@@ -613,12 +613,12 @@ final class GroupBuyService
     // V10 supplies the locked pre-delete snapshot, including for batch deletes.
     public static function syncOrder(int $orderId, ?array $deleted = null)
     {
-        if ($orderId <= 0 || !Db::name('addon_community_group_buy_member')->where('order_id', $orderId)->find()) {
+        if ($orderId <= 0 || !Db::name('addon_six_group_buy_member')->where('order_id', $orderId)->find()) {
             return true;
         }
         Db::transaction(function () use ($orderId, $deleted) {
             $order = $deleted ?? OrderModel::where('id', $orderId)->lock(true)->find();
-            $member = Db::name('addon_community_group_buy_member')->where('order_id', $orderId)->lock(true)->find();
+            $member = Db::name('addon_six_group_buy_member')->where('order_id', $orderId)->lock(true)->find();
             if (!$member || !in_array($member['status'], ['locked', 'used'], true)) {
                 return;
             }
@@ -626,7 +626,7 @@ final class GroupBuyService
                 // No evidence after an offline deletion. Keep the attribution and subsidy,
                 // but an expired entitlement must not block future groups forever.
                 if ($member['status'] === 'locked' && (int) $member['expire_time'] <= time()) {
-                    Db::name('addon_community_group_buy_member')->where('id', $member['id'])
+                    Db::name('addon_six_group_buy_member')->where('id', $member['id'])
                         ->update(['status' => 'unverified', 'update_time' => time()]);
                     self::audit('order_missing', $member['group_id'], $member['id'], $member['client_id'], $orderId, 'system', 0, []);
                 }
@@ -637,7 +637,7 @@ final class GroupBuyService
                 return;
             }
             if ($order['status'] === 'Refunded' || Money::isPositive($order['refund_amount'])) {
-                Db::name('addon_community_group_buy_member')->where('id', $member['id'])
+                Db::name('addon_six_group_buy_member')->where('id', $member['id'])
                     ->update(['status' => 'refunded', 'update_time' => time()]);
                 self::audit('order_refunded', $member['group_id'], $member['id'], $member['client_id'],
                     $orderId, 'system', 0, ['refund_amount' => Money::normalize($order['refund_amount'])]);
@@ -651,7 +651,7 @@ final class GroupBuyService
                     'order_amount' => Money::normalize($order['amount']),
                     'expected_final_amount' => Money::normalize($member['final_amount']),
                 ];
-                Db::name('addon_community_group_buy_member')->where('id', (int) $member['id'])
+                Db::name('addon_six_group_buy_member')->where('id', (int) $member['id'])
                     ->update(['status' => 'used', 'update_time' => time()]);
                 self::audit('entitlement_paid', (int) $member['group_id'], (int) $member['id'],
                     (int) $member['client_id'], $orderId, 'system', 0, $extra);
@@ -667,7 +667,7 @@ final class GroupBuyService
             if ($nextStatus === 'expired') {
                 self::releaseMemberReserve($member);
             }
-            Db::name('addon_community_group_buy_member')->where('id', (int) $member['id'])->update([
+            Db::name('addon_six_group_buy_member')->where('id', (int) $member['id'])->update([
                 'status' => $nextStatus, 'order_id' => 0,
                 'final_amount' => '0.00', 'reserved_loss' => $nextStatus === 'expired' ? '0.00' : $member['reserved_loss'],
                 'update_time' => time(),
@@ -682,33 +682,33 @@ final class GroupBuyService
     public static function expireDueRows()
     {
         $now = time();
-        $groups = Db::name('addon_community_group_buy_group')
+        $groups = Db::name('addon_six_group_buy_group')
             ->where('status', 'gathering')->where('expire_time', '<=', $now)->column('id');
         foreach (array_map('intval', $groups) as $groupId) {
             Db::transaction(function () use ($groupId, $now) {
-                $group = Db::name('addon_community_group_buy_group')->where('id', $groupId)->lock(true)->find();
+                $group = Db::name('addon_six_group_buy_group')->where('id', $groupId)->lock(true)->find();
                 if (empty($group) || (string) $group['status'] !== 'gathering' || (int) $group['expire_time'] > $now) {
                     return;
                 }
-                Db::name('addon_community_group_buy_group')->where('id', $groupId)->update([
+                Db::name('addon_six_group_buy_group')->where('id', $groupId)->update([
                     'status' => 'expired', 'reserved_loss' => '0.00', 'update_time' => $now,
                 ]);
-                Db::name('addon_community_group_buy_member')->where('group_id', $groupId)->where('status', 'joined')
+                Db::name('addon_six_group_buy_member')->where('group_id', $groupId)->where('status', 'joined')
                     ->update(['status' => 'expired', 'update_time' => $now]);
             });
         }
-        $members = Db::name('addon_community_group_buy_member')
+        $members = Db::name('addon_six_group_buy_member')
             ->where('status', 'issued')->where('expire_time', '<=', $now)->select()->toArray();
         foreach ($members as $candidate) {
             Db::transaction(function () use ($candidate, $now) {
-                $member = Db::name('addon_community_group_buy_member')
+                $member = Db::name('addon_six_group_buy_member')
                     ->where('id', (int) $candidate['id'])->lock(true)->find();
                 if (empty($member) || (string) $member['status'] !== 'issued'
                     || (int) $member['expire_time'] > $now) {
                     return;
                 }
                 self::releaseMemberReserve($member);
-                Db::name('addon_community_group_buy_member')->where('id', (int) $member['id'])
+                Db::name('addon_six_group_buy_member')->where('id', (int) $member['id'])
                     ->update(['status' => 'expired', 'reserved_loss' => '0.00', 'update_time' => $now]);
             });
         }
@@ -719,19 +719,19 @@ final class GroupBuyService
     {
         $groupId = (int) $group['id'];
         $claimExpire = $now + ($settings['claim_expire_minutes'] * 60);
-        $members = Db::name('addon_community_group_buy_member')->where('group_id', $groupId)
+        $members = Db::name('addon_six_group_buy_member')->where('group_id', $groupId)
             ->order('join_order', 'asc')->lock(true)->select()->toArray();
         if (count($members) !== (int) $group['target_size']) {
             throw new \RuntimeException('成团人数校验失败，请重试');
         }
-        Db::name('addon_community_group_buy_group')->where('id', $groupId)->update([
+        Db::name('addon_six_group_buy_group')->where('id', $groupId)->update([
             'status' => 'success', 'joined_count' => count($members), 'success_time' => $now,
             'claim_expire_time' => $claimExpire, 'update_time' => $now,
         ]);
         foreach ($members as $member) {
             $mode = (string) $group['mode'];
             $memberReserve = $mode === 'subsidy' ? Money::normalize($group['subsidy_unit_loss']) : '0.00';
-            Db::name('addon_community_group_buy_member')->where('id', (int) $member['id'])->update([
+            Db::name('addon_six_group_buy_member')->where('id', (int) $member['id'])->update([
                 'status' => 'issued', 'reserved_loss' => $memberReserve,
                 'expire_time' => $claimExpire, 'update_time' => $now,
             ]);
@@ -789,12 +789,12 @@ final class GroupBuyService
         if (!$clientId || $clientId !== (int) get_client_id(false)) {
             throw new \DomainException('请使用参团主账号结算');
         }
-        $member = Db::name('addon_community_group_buy_member')->where('id', $id)
+        $member = Db::name('addon_six_group_buy_member')->where('id', $id)
             ->where('client_id', $clientId)->lock($lock)->find();
         if (!$member || $member['status'] !== 'issued' || (int) $member['expire_time'] <= time()) {
             throw new \DomainException('拼团权益不可用或已关联订单，请刷新查看');
         }
-        $group = Db::name('addon_community_group_buy_group')->where('id', $member['group_id'])->find();
+        $group = Db::name('addon_six_group_buy_group')->where('id', $member['group_id'])->find();
         if (!$group || $group['status'] !== 'success') {
             throw new \DomainException('拼团尚未成功');
         }
@@ -854,12 +854,12 @@ final class GroupBuyService
             $token = bin2hex(random_bytes(16));
             $bound = 0;
             add_hook('after_order_create', static function ($event) use ($token, $member, $group, $quote, &$bound) {
-                if (($event['customfield']['community_group_buy'] ?? '') === $token) {
+                if (($event['customfield']['six_group_buy'] ?? '') === $token) {
                     $bound = (int) $event['id'];
                     self::applyGroupPrice($bound, $member, $group, $quote['amount']);
                 }
             });
-            $result = $cart->settle([$position], ['community_group_buy' => $token], ['positions' => [$position]]);
+            $result = $cart->settle([$position], ['six_group_buy' => $token], ['positions' => [$position]]);
             if (!$bound || (int) ($result['data']['order_id'] ?? 0) !== $bound || ($result['status'] ?? 0) !== 200
                 || bccomp((string) $result['data']['amount'], $quote['amount'], 2) !== 0) {
                 throw new \DomainException('未能按确认金额下单，请检查商品配置和购买条件后重新核价');
@@ -891,7 +891,7 @@ final class GroupBuyService
         }
         $member['final_amount'] = $amount;
         self::verifyOrderTotal($orderId, $member, $items[0]);
-        Db::name('addon_community_group_buy_member')->where('id', $member['id'])->update([
+        Db::name('addon_six_group_buy_member')->where('id', $member['id'])->update([
             'status' => 'locked', 'order_id' => $orderId, 'final_amount' => $amount, 'update_time' => time(),
         ]);
         self::audit('entitlement_locked', $group['id'], $member['id'], $member['client_id'],
@@ -964,7 +964,7 @@ final class GroupBuyService
 
     private static function pluginRow($lock = false)
     {
-        $query = Db::name('plugin')->where('module', 'addon')->where('name', 'CommunityGroupBuy');
+        $query = Db::name('plugin')->where('module', 'addon')->where('name', 'SixGroupBuy');
         if ($lock) {
             $query->lock(true);
         }
@@ -1135,8 +1135,8 @@ final class GroupBuyService
 
     private static function assertNoActiveMembership($clientId, $productId, $mode)
     {
-        $active = Db::name('addon_community_group_buy_member')->alias('m')
-            ->join('addon_community_group_buy_group g', 'g.id=m.group_id')
+        $active = Db::name('addon_six_group_buy_member')->alias('m')
+            ->join('addon_six_group_buy_group g', 'g.id=m.group_id')
             ->where('m.client_id', (int) $clientId)->where('g.mode', (string) $mode)
             ->whereIn('m.status', self::ACTIVE_MEMBER_STATUSES)
             ->where(function ($q) {
@@ -1158,8 +1158,8 @@ final class GroupBuyService
 
     private static function assertSubsidyLifetime($clientId, $limit)
     {
-        $history = Db::name('addon_community_group_buy_member')->alias('m')
-            ->join('addon_community_group_buy_group g', 'g.id=m.group_id')
+        $history = Db::name('addon_six_group_buy_member')->alias('m')
+            ->join('addon_six_group_buy_group g', 'g.id=m.group_id')
             ->where('m.client_id', (int) $clientId)->where('g.status', 'success');
         $count = (int) (clone $history)->where('g.mode', 'subsidy')->count();
         if ($count >= (int) $limit) {
@@ -1177,7 +1177,7 @@ final class GroupBuyService
 
     private static function expireDisallowedGatheringGroups($settings)
     {
-        $groups = Db::name('addon_community_group_buy_group')->where('status', 'gathering')->lock(true)->select()->toArray();
+        $groups = Db::name('addon_six_group_buy_group')->where('status', 'gathering')->lock(true)->select()->toArray();
         $expired = 0;
         $now = time();
         foreach ($groups as $group) {
@@ -1188,10 +1188,10 @@ final class GroupBuyService
             if ($allowed) {
                 continue;
             }
-            Db::name('addon_community_group_buy_group')->where('id', (int) $group['id'])->update([
+            Db::name('addon_six_group_buy_group')->where('id', (int) $group['id'])->update([
                 'status' => 'expired', 'reserved_loss' => '0.00', 'update_time' => $now,
             ]);
-            Db::name('addon_community_group_buy_member')->where('group_id', (int) $group['id'])
+            Db::name('addon_six_group_buy_member')->where('group_id', (int) $group['id'])
                 ->where('status', 'joined')->update(['status' => 'expired', 'update_time' => $now]);
             $expired++;
         }
@@ -1204,11 +1204,11 @@ final class GroupBuyService
         if (!Money::isPositive($amount)) {
             return;
         }
-        $group = Db::name('addon_community_group_buy_group')->where('id', (int) $member['group_id'])->lock(true)->find();
+        $group = Db::name('addon_six_group_buy_group')->where('id', (int) $member['group_id'])->lock(true)->find();
         if (empty($group)) {
             return;
         }
-        Db::name('addon_community_group_buy_group')->where('id', (int) $group['id'])->update([
+        Db::name('addon_six_group_buy_group')->where('id', (int) $group['id'])->update([
             'reserved_loss' => Money::max(Money::sub($group['reserved_loss'], $amount), '0.00'),
             'update_time' => time(),
         ]);
@@ -1216,7 +1216,7 @@ final class GroupBuyService
 
     private static function reservedLoss()
     {
-        return Money::normalize(Db::name('addon_community_group_buy_group')
+        return Money::normalize(Db::name('addon_six_group_buy_group')
             ->where(function ($q) {
                 $q->where('status', 'success')->whereOr(function ($gathering) {
                     $gathering->where('status', 'gathering')->where('expire_time', '>', time());
@@ -1370,9 +1370,9 @@ final class GroupBuyService
                 'operator_type' => (string) $operatorType, 'operator_id' => (int) $operatorId, 'extra' => $extra,
             ];
             $relId = (int) ($orderId ?: ($groupId ?: $memberId));
-            active_log('CommunityGroupBuy '
+            active_log('SixGroupBuy '
                 . json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
-                'community_group_buy', $relId, (int) $clientId);
+                'six_group_buy', $relId, (int) $clientId);
         } catch (\Throwable $e) {
             // 官方日志失败不得破坏下单主交易。
         }

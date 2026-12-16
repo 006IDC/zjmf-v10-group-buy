@@ -3,7 +3,7 @@
   var root = document.getElementById('cgb-admin');
   if (!root) return;
   var adminSegment = window.location.pathname.split('/').filter(Boolean)[0] || 'admin';
-  var apiBase = '/' + adminSegment + '/v1/community_group_buy';
+  var apiBase = '/' + adminSegment + '/v1/six_group_buy';
   var state = { products: [], searchResults: { normal: null, subsidy: null }, settings: null, original: null, normal: [], subsidy: [], groupsPage: 1 };
   var messageTimer = 0;
   var searchTimers = { normal: 0, subsidy: 0 };

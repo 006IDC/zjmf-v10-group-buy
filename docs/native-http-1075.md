@@ -4,7 +4,7 @@
 
 ## 准备
 
-1. 隔离站安装并启用商品拼团，新团无需官方 PromoCode 插件。后台 `PUT /{DIR_ADMIN}/v1/community_group_buy/settings`，JSON `{"normal_product_ids":[3],"subsidy_product_ids":[],"subsidy_enabled":0,"subsidy_budget":"0.00","subsidy_lifetime_limit":1,"group_expire_minutes":60,"claim_expire_minutes":60}`，随后用 `GET` 同前缀的 `/settings` 回读。
+1. 隔离站安装并启用商品拼团，新团无需官方 PromoCode 插件。后台 `PUT /{DIR_ADMIN}/v1/six_group_buy/settings`，JSON `{"normal_product_ids":[3],"subsidy_product_ids":[],"subsidy_enabled":0,"subsidy_budget":"0.00","subsidy_lifetime_limit":1,"group_expire_minutes":60,"claim_expire_minutes":60}`，随后用 `GET` 同前缀的 `/settings` 回读。
 2. 使用 V10 原生客户登录入口取得三个不同合成客户的 JWT。不要把 JWT 写进仓库、报告或聊天。
 3. 仅在本任务受控执行端设置 `ROOT`、`GROUP_TEST_DSN`（必须是 `mysql:host=127.0.0.1;port=18996;dbname=v10_public_fixture;charset=utf8mb4`）、`GROUP_TEST_DB_USER`、`GROUP_TEST_DB_PASSWORD`、可选 `GROUP_TEST_DB_PREFIX`，及 `GROUP_TEST_CLIENT_ID_1/2/3`、`GROUP_TEST_CLIENT_JWT_1/2/3`。
 

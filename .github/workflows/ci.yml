@@ -17,7 +17,7 @@ jobs:
   verify:
     defaults:
       run:
-        working-directory: community_group_buy
+        working-directory: six_group_buy
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -28,7 +28,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-          path: community_group_buy
+          path: six_group_buy
       - name: Scan source and history for secrets and private data
         if: matrix.php == '8.3'
         run: bash .github/privacy.sh source

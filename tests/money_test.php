@@ -2,7 +2,7 @@
 
 require dirname(__DIR__) . '/lib/Money.php';
 
-use addon\community_group_buy\lib\Money;
+use addon\six_group_buy\lib\Money;
 
 $cases = [
     [Money::mulBps('100.00', 9000), '90.00', '3人团'],

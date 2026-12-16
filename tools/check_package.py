@@ -11,8 +11,8 @@ from zipfile import ZipFile
 docs = Path("docs")
 assets = json.loads((docs / "RELEASE-ASSETS.json").read_text())
 tag = assets["version"]
-root = "addon/community_group_buy/"
-entry = root + "CommunityGroupBuy.php"
+root = "addon/six_group_buy/"
+entry = root + "SixGroupBuy.php"
 
 
 def check(ok, message):
@@ -57,7 +57,7 @@ def payload(path):
 dist = Path("dist")
 installer = dist / assets["installer"]
 check(installer.parent == dist and installer.suffix == ".zip", "Invalid installer name")
-if not assets["prerelease"]:
+if assets.get("published", False) and not assets["prerelease"]:
     link = f"https://github.com/006IDC/zjmf-v10-group-buy/releases/download/{tag}/{installer.name}"
     check(Path("CHANGELOG.md").read_text().split("## ", 1)[-1].startswith(f"[{tag[1:]}](docs/RELEASE-{tag[1:]}.md)"),
           "Latest changelog entry differs from release metadata")

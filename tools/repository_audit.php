@@ -91,20 +91,20 @@ foreach (auditFiles($root) as $relative => $path) {
     }
 }
 
-$entry = (string) file_get_contents($root . '/CommunityGroupBuy.php');
+$entry = (string) file_get_contents($root . '/SixGroupBuy.php');
 $service = (string) file_get_contents($root . '/model/GroupBuyService.php');
 if (substr_count($entry, 'CREATE TABLE IF NOT EXISTS') !== 2) {
     $failures[] = '新安装必须且只能创建两张插件业务表';
 }
-foreach (['addon_community_group_buy_group', 'addon_community_group_buy_member'] as $table) {
+foreach (['addon_six_group_buy_group', 'addon_six_group_buy_member'] as $table) {
     if (strpos($entry, 'CREATE TABLE IF NOT EXISTS `{$p}' . $table . '`') === false) {
         $failures[] = '缺少必要业务表：' . $table;
     }
 }
 if (preg_match_all("/Db::name\('([^']+)'\)/", $service, $serviceTables)) {
     foreach (array_unique($serviceTables[1]) as $table) {
-        if (strpos($table, 'addon_community_group_buy_') === 0
-            && !in_array($table, ['addon_community_group_buy_group', 'addon_community_group_buy_member'], true)) {
+        if (strpos($table, 'addon_six_group_buy_') === 0
+            && !in_array($table, ['addon_six_group_buy_group', 'addon_six_group_buy_member'], true)) {
             $failures[] = '运行时依赖了额外插件表：' . $table;
         }
     }
@@ -122,7 +122,7 @@ if (strpos($service, "'display_name' => (string) \$member['display_name']") === 
 if (strpos($service, 'publicExceptionMessage') === false || strpos($service, 'trustedShareOrigin') === false) {
     $failures[] = '公开异常或分享域名保护缺失';
 }
-$entryAuthor = (string) file_get_contents($root . '/CommunityGroupBuy.php');
+$entryAuthor = (string) file_get_contents($root . '/SixGroupBuy.php');
 $authorFile = (string) file_get_contents($root . '/AUTHOR.md');
 if (strpos($entryAuthor, "'author' => '006IDC'") === false || substr_count($authorFile, '006IDC') !== 1) {
     $failures[] = '唯一作者声明不一致';

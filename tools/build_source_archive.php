@@ -2,7 +2,7 @@
 <?php
 
 $root = dirname(__DIR__);
-$entry = (string) file_get_contents($root . '/CommunityGroupBuy.php');
+$entry = (string) file_get_contents($root . '/SixGroupBuy.php');
 
 function sourceFail($message)
 {
@@ -17,8 +17,8 @@ if (preg_match("/['\"]version['\"]\s*=>\s*['\"]([0-9]+\.[0-9]+\.[0-9]+)['\"]/", 
     sourceFail('无法读取插件版本');
 }
 $version = $match[1];
-$archiveRoot = 'community_group_buy-' . $version;
-$output = $argv[1] ?? ($root . '/dist/community_group_buy_' . $version . '_github_source.zip');
+$archiveRoot = 'six_group_buy-' . $version;
+$output = $argv[1] ?? ($root . '/dist/six_group_buy_' . $version . '_github_source.zip');
 $outputDir = dirname($output);
 if (!is_dir($outputDir) && !mkdir($outputDir, 0755, true) && !is_dir($outputDir)) {
     sourceFail('无法创建输出目录');

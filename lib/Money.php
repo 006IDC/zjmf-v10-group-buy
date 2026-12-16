@@ -1,6 +1,6 @@
 <?php
 
-namespace addon\community_group_buy\lib;
+namespace addon\six_group_buy\lib;
 
 final class Money
 {

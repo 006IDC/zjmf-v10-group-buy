@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'CommunityGroupBuy.php',
+    'SixGroupBuy.php',
     'auth.php',
     'auth_clientarea.php',
     'controller/AdminController.php',

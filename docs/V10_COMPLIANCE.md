@@ -4,9 +4,9 @@
 
 | V10 要求 | 实现 |
 | --- | --- |
-| Addon 目录命名 | `community_group_buy`，小写 snake_case，字母开头 |
-| 入口与全局身份 | `CommunityGroupBuy.php / CommunityGroupBuy`，与 `$info.name` 一致 |
-| namespace | `addon\community_group_buy` |
+| Addon 目录命名 | `six_group_buy`，小写 snake_case，字母开头 |
+| 入口与全局身份 | `SixGroupBuy.php / SixGroupBuy`，与 `$info.name` 一致 |
+| namespace | `addon\six_group_buy` |
 | PHP 兼容 | 运行代码兼容 PHP 7.3；CI 同时检查 PHP 7.3 和新版本 |
 | 安装/升级 | `install()`、`upgrade()` 明确返回 `true`，迁移幂等，无条件 DROP 不用于新安装 |
 | 卸载 | 明确保留经营与订单归因数据 |

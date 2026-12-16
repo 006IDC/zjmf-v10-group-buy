@@ -5,7 +5,7 @@ namespace think\facade {
     {
         public static function name($table)
         {
-            if ($table !== 'addon_community_group_buy_group') {
+            if ($table !== 'addon_six_group_buy_group') {
                 throw new \RuntimeException('unexpected table ' . $table);
             }
             return new GroupQuery();
@@ -54,7 +54,7 @@ namespace {
     require dirname(__DIR__) . '/lib/Money.php';
     require dirname(__DIR__) . '/model/GroupBuyService.php';
 
-    $page = \addon\community_group_buy\model\GroupBuyService::groups(['page' => 11]);
+    $page = \addon\six_group_buy\model\GroupBuyService::groups(['page' => 11]);
     if ($page['count'] !== 501 || $page['page'] !== 11 || $page['limit'] !== 50
         || count($page['list']) !== 1 || $page['list'][0]['id'] !== 1) {
         throw new \RuntimeException('第 501 条拼团记录不可达');

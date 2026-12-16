@@ -1,6 +1,6 @@
 # 数据库与数据边界
 
-插件仅创建两张业务表：`addon_community_group_buy_group` 保存团的目标人数、状态、时效和补贴预留；`addon_community_group_buy_member` 保存团员、权益、订单关联和补贴预留。表名前缀由 V10 实例决定。
+插件仅创建两张业务表：`addon_six_group_buy_group` 保存团的目标人数、状态、时效和补贴预留；`addon_six_group_buy_member` 保存团员、权益、订单关联和补贴预留。表名前缀由 V10 实例决定。
 
 新安装通过两条 `CREATE TABLE IF NOT EXISTS` 建表，成员有团内唯一约束、用户与团索引、订单关联索引。无需优惠码插件或其数据表。插件不创建订单镜像、配置表或单独审计表。
 

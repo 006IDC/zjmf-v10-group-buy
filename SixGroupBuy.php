@@ -1,8 +1,8 @@
 <?php
 
-namespace addon\community_group_buy;
+namespace addon\six_group_buy;
 
-use addon\community_group_buy\model\GroupBuyService;
+use addon\six_group_buy\model\GroupBuyService;
 use app\common\lib\Plugin;
 use think\facade\Db;
 
@@ -11,10 +11,10 @@ use think\facade\Db;
  *
  * 公有方法只保留 V10 生命周期与真实 Hook，避免内部方法被注册为 Hook。
  */
-class CommunityGroupBuy extends Plugin
+class SixGroupBuy extends Plugin
 {
     public $info = [
-        'name' => 'CommunityGroupBuy',
+        'name' => 'SixGroupBuy',
         'title' => '商品拼团',
         'description' => '用户自助选商品发起3人、5人、10人团，支持白名单内10人全0.1元基础款，只优惠首次开通。',
         'author' => '006IDC',
@@ -103,7 +103,7 @@ class CommunityGroupBuy extends Plugin
     {
         $p = str_replace('`', '', (string) $prefix);
         return [
-            "CREATE TABLE IF NOT EXISTS `{$p}addon_community_group_buy_group` (
+            "CREATE TABLE IF NOT EXISTS `{$p}addon_six_group_buy_group` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '记录编号',
   `group_no` varchar(40) NOT NULL DEFAULT '' COMMENT '团号',
   `request_key` varchar(96) NULL DEFAULT NULL COMMENT '请求去重标识',
@@ -132,7 +132,7 @@ class CommunityGroupBuy extends Plugin
   KEY `idx_expire_status` (`expire_time`,`status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='商品拼团团与风控快照';",
 
-            "CREATE TABLE IF NOT EXISTS `{$p}addon_community_group_buy_member` (
+            "CREATE TABLE IF NOT EXISTS `{$p}addon_six_group_buy_member` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '记录编号',
   `group_id` bigint(20) unsigned NOT NULL DEFAULT 0 COMMENT '团编号',
   `client_id` int(11) unsigned NOT NULL DEFAULT 0 COMMENT '客户编号',

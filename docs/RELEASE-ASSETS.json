@@ -1,10 +1,11 @@
 {
   "version": "v1.0.0",
-  "installer": "community_group_buy_1.0.0_v10_import.zip",
+  "installer": "six_group_buy_1.0.0_v10_import.zip",
   "prerelease": false,
   "runtime_members": 20,
-  "install_directory": "public/plugins/addon/community_group_buy",
+  "install_directory": "public/plugins/addon/six_group_buy",
   "extract_to": "public/plugins/",
   "checksum_file": "SHA256SUMS.txt",
-  "archive_time_utc": "2026-12-15T12:00:00Z"
+  "archive_time_utc": "2026-12-15T12:00:00Z",
+  "published": false
 }

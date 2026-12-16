@@ -27,14 +27,14 @@ jobs:
       artifact-metadata: write
     defaults:
       run:
-        working-directory: community_group_buy
+        working-directory: six_group_buy
     runs-on: ubuntu-latest
     steps:
       - name: Check out release tag
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          path: community_group_buy
+          path: six_group_buy
 
       - name: Set up PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
@@ -51,9 +51,9 @@ jobs:
       - name: Generate SPDX SBOM
         uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
         with:
-          path: community_group_buy/dist
+          path: six_group_buy/dist
           format: spdx-json
-          output-file: community_group_buy/dist/community_group_buy.spdx.json
+          output-file: six_group_buy/dist/six_group_buy.spdx.json
           upload-artifact: false
           upload-release-assets: false
 
@@ -63,16 +63,16 @@ jobs:
       - name: Attest install-package SBOM
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
-          subject-path: community_group_buy/dist/*_v10_import.zip
-          sbom-path: community_group_buy/dist/community_group_buy.spdx.json
+          subject-path: six_group_buy/dist/*_v10_import.zip
+          sbom-path: six_group_buy/dist/six_group_buy.spdx.json
 
       - name: Attest release assets
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: |
-            community_group_buy/dist/*.zip
-            community_group_buy/dist/SHA256SUMS.txt
-            community_group_buy/dist/manifest.json
+            six_group_buy/dist/*.zip
+            six_group_buy/dist/SHA256SUMS.txt
+            six_group_buy/dist/manifest.json
 
       - name: Publish or verify the immutable release
         env:

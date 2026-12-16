@@ -3,7 +3,7 @@
   window.onload = function () {
 
     var segment = window.location.pathname.split('/').filter(Boolean)[0] || 'admin';
-    var base = '/' + segment + '/v1/community_group_buy';
+    var base = '/' + segment + '/v1/six_group_buy';
     function columns() { return Array.prototype.slice.call(arguments).map(function (item) { return { colKey: item[0], title: item[1], width: item[2] }; }); }
     new Vue({
       components: { comConfig, comPagination },
@@ -19,7 +19,7 @@
         groupColumns: columns(['group_no', '团号', 180], ['product', '商品', 180], ['mode_label', '模式', 120], ['progress', '进度', 100], ['status', '状态', 120], ['loss', '预留亏损', 120], ['time', '成团/截止', 180])
       }; },
       computed: {
-        canManage: function () { return this.$checkPermission('auth_community_group_buy_manage'); },
+        canManage: function () { return this.$checkPermission('auth_six_group_buy_manage'); },
         normalProducts: function () { return this.visibleProducts('normal').slice((this.normalPage - 1) * this.productPageSize, this.normalPage * this.productPageSize); },
         subsidyProducts: function () { return this.visibleProducts('subsidy').slice((this.subsidyPage - 1) * this.productPageSize, this.subsidyPage * this.productPageSize); }
       },

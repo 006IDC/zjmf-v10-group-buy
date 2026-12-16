@@ -95,7 +95,7 @@ namespace app\home\model {
 }
 
 namespace {
-    use addon\community_group_buy\model\GroupBuyService;
+    use addon\six_group_buy\model\GroupBuyService;
     use think\facade\Db;
 
     require __DIR__ . '/native_models.php';
@@ -109,9 +109,9 @@ namespace {
     {
         Db::$reads = [];
         Db::$rows = [
-            'addon_community_group_buy_group' => [['id' => 3, 'product_id' => 3, 'mode' => 'normal',
+            'addon_six_group_buy_group' => [['id' => 3, 'product_id' => 3, 'mode' => 'normal',
                 'price_rate_bps' => 9000, 'status' => 'success', 'reserved_loss' => '0.00']],
-            'addon_community_group_buy_member' => [['id' => 5, 'order_id' => 42, 'group_id' => 3,
+            'addon_six_group_buy_member' => [['id' => 5, 'order_id' => 42, 'group_id' => 3,
                 'client_id' => 7, 'status' => 'locked', 'expire_time' => $expire ?? time() + 3600,
                 'reserved_loss' => '0.00', 'final_amount' => '8.00']],
             'order' => [['id' => 42, 'status' => $status, 'client_id' => 7, 'type' => 'new',
@@ -122,7 +122,7 @@ namespace {
     }
     function assertState($expected, $orderId = null)
     {
-        $member = Db::$rows['addon_community_group_buy_member'][0];
+        $member = Db::$rows['addon_six_group_buy_member'][0];
         if ($member['status'] !== $expected || ($orderId !== null && (int) $member['order_id'] !== $orderId)) {
             throw new \RuntimeException('Unexpected member state: ' . json_encode($member));
         }
@@ -167,19 +167,19 @@ namespace {
     GroupBuyService::syncOrder(42); assertState('unverified', 42);
 
     fixture();
-    Db::$rows['addon_community_group_buy_group'][0]['status'] = 'gathering';
-    Db::$rows['addon_community_group_buy_group'][0]['target_size'] = 1;
-    $member = &Db::$rows['addon_community_group_buy_member'][0];
+    Db::$rows['addon_six_group_buy_group'][0]['status'] = 'gathering';
+    Db::$rows['addon_six_group_buy_group'][0]['target_size'] = 1;
+    $member = &Db::$rows['addon_six_group_buy_member'][0];
     $member['status'] = 'joined'; $member['order_id'] = 0;
     unset($member);
     $method = new \ReflectionMethod(GroupBuyService::class, 'completeGroup');
     if (PHP_VERSION_ID < 80100) $method->setAccessible(true);
-    $method->invoke(null, Db::$rows['addon_community_group_buy_group'][0], ['claim_expire_minutes' => 60], time());
+    $method->invoke(null, Db::$rows['addon_six_group_buy_group'][0], ['claim_expire_minutes' => 60], time());
     assertState('issued', 0);
-    if (Db::$rows['addon_community_group_buy_group'][0]['status'] !== 'success') {
+    if (Db::$rows['addon_six_group_buy_group'][0]['status'] !== 'success') {
         throw new \RuntimeException('Group did not complete');
     }
-    Db::$rows['addon_community_group_buy_group'][0]['group_no'] = 'TEST-GROUP';
+    Db::$rows['addon_six_group_buy_group'][0]['group_no'] = 'TEST-GROUP';
     Db::$rows['host'] = [['id' => 19, 'order_id' => 42, 'client_id' => 7,
         'product_id' => 3, 'is_sub' => 0, 'first_payment_amount' => '17.99']];
     $quote = GroupBuyService::quote(5)['list'][0];

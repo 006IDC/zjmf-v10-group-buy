@@ -6,7 +6,7 @@
 
 ## 使用前确认
 
-- 当前源码版本：`1.0.0`；稳定身份为 `CommunityGroupBuy / community_group_buy`。
+- 当前源码版本：`1.0.0`；稳定身份为 `SixGroupBuy / six_group_buy`。
 - 目标基线为指定 V10 10.7.5、PHP 7.4.34、MySQL 5.7.44；其他组合须另验。
 - 需 BCMath、Mbstring；无需官方 PromoCode。本地构建 ZIP 另需 Zip 扩展。
 - 0.1 元模式默认关闭，是预算控制的获客补贴，不是保本方案。续费仍由 V10 按当时正常价格处理。

@@ -46,6 +46,6 @@ regexes = ['''^\s*"addon/[a-z0-9_]+/auth(?:_clientarea)?\.php": "[a-f0-9]{64}",?
 [[allowlists]]
 targetRules = ["generic-api-key"]
 condition = "AND"
-paths = ['''^dist/community_group_buy[-_][a-z0-9._-]+\.zip!addon/community_group_buy/v10-manifest\.json$''']
+paths = ['''^dist/six_group_buy[-_][a-z0-9._-]+\.zip!addon/six_group_buy/v10-manifest\.json$''']
 regexTarget = "match"
 regexes = ['''^auth(?:_clientarea)?\.php": ?"[a-f0-9]{64}"$''']
