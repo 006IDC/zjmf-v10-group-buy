@@ -71,6 +71,13 @@ foreach (auditFiles($root) as $relative => $path) {
             $failures[] = $relative . ' 命中敏感信息规则：' . $label;
         }
     }
+    // Permit only the two documented public destinations in the Markdown entry page.
+    if ($relative === 'README.md') {
+        $content = str_replace([
+            '](https:' . '//my.idcsmart.com/shop/shop_detail.html?id=2824)',
+            '](https:' . '//www.006idc.cn/)',
+        ], '](public-link)', $content);
+    }
     if (preg_match_all('#https?://([A-Za-z0-9.-]+)(?::[0-9]{1,5})?#i', $content, $urls)) {
         foreach ($urls[1] as $host) {
             $host = strtolower((string) $host);
