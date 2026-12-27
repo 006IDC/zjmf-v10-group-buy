@@ -1,16 +1,20 @@
 # 智简魔方 V10 · 商品拼团
 
+> 1.0.1 版。修复会员中心部分拼团页面空白的问题。多人编辑同一活动时，旧页面不能再移除刚加入的商品或提前结束新团。遇到保存冲突时，请刷新页面后重新核对。
+
 客户从会员中心开团，邀请好友凑满 3 人、5 人或 10 人，成团后回到「我的拼团」按团价下单。商家可指定参加活动的商品。团价只优惠首次开通，遇到会员折扣时取较低价。
 
 适用于智简魔方业务系统 V10 10.7.5 全新安装。本包标识为 SixGroupBuy。已安装 CommunityGroupBuy 的站点请勿共装、覆盖或用本包升级，旧团记录不会迁移。
 
-**[下载 GitHub 安装包 1.0.0-r2（ZIP）](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.0-r2/six_group_buy_1.0.0_v10_import.zip)** · [智简魔方应用市场（审核通过后可下载）](https://my.idcsmart.com/shop/shop_detail.html?id=2824) · [安装说明](docs/INSTALLATION.md) · [提交问题](https://github.com/006IDC/zjmf-v10-group-buy/issues/new) · [官网](https://www.006idc.cn/)
+[下载安装包](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.1/six_group_buy_1.0.1_v10_import.zip) · [SHA-256 校验文件](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.1/SHA256SUMS.txt) · [应用市场](https://my.idcsmart.com/shop/shop_detail.html?id=2824)
 
-本包适用于 V10 10.7.5 全新安装。r2 是本次发行批次，系统内版本号仍为 1.0.0。已有同名插件请勿直接覆盖。
+已安装其他版本的站点请勿直接覆盖。升级前暂停相关任务，备份站点文件、数据库和队列，在副本验证同标识 1.0.0 r2 的本地升级。恢复时使用同一时间点的备份，刷新缓存并核对记录后再恢复任务。 本版不支持从 CommunityGroupBuy 迁移。
+
+先在隔离站全新安装。已安装同名版本的站点请先备份，在副本验证升级和恢复。
 
 ## 第一次安装
 
-1. 点上面的下载链接，解压 `six_group_buy_1.0.0_v10_import.zip`。
+1. 解压随附的 `six_group_buy_1.0.1_v10_import.zip`。
 2. 找到解压后的 `addon/six_group_buy`，只把 **`six_group_buy` 这个文件夹** 上传到V10 网站根目录下的 `public/plugins/addon/` 下。
 3. 打开 V10 后台的「应用列表」，找到「商品拼团」，点击「安装」，再确认已启用。
 

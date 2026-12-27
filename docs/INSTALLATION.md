@@ -1,8 +1,14 @@
-# 商品拼团 1.0.0 安装与使用
+# 商品拼团 1.0.1 安装与使用
+
+[下载安装包](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.1/six_group_buy_1.0.1_v10_import.zip) · [SHA-256 校验文件](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.1/SHA256SUMS.txt)
+
+适用于智简魔方 V10 10.7.5 默认模板。全新安装时，将安装包中的 `addon` 目录解压到 `public/plugins/`，确认插件位于 `public/plugins/addon/six_group_buy/`。
+
+已安装其他版本的站点请勿直接覆盖。升级前暂停相关任务，备份站点文件、数据库和队列，在副本验证同标识 1.0.0 r2 的本地升级。恢复时使用同一时间点的备份，刷新缓存并核对记录后再恢复任务。 本版不支持从 CommunityGroupBuy 迁移。
 
 客户可在会员中心开团、邀请好友参团，成团后按团价下单。支持 3 人、5 人和 10 人团。
 
-[下载 six_group_buy_1.0.0_v10_import.zip](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.0-r2/six_group_buy_1.0.0_v10_import.zip) · [下载校验文件](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.0-r2/SHA256SUMS.txt) · [适用环境](COMPATIBILITY.md)
+[适用环境](COMPATIBILITY.md)
 
 ## 首次安装
 
@@ -10,7 +16,7 @@
 
 PHP 需要 BCMath 和 mbstring。给负责拼团的管理员分配对应页面权限，确认 V10 每分钟的计划任务正常运行。
 
-1. 下载上面的 ZIP。要核对文件是否完整，可以计算 ZIP 的 SHA-256，和校验文件中对应的值比较。如果不同，请重新下载。
+1. 对照制品清单核对随附 ZIP 的 SHA-256。摘要不一致请停止安装。
 2. 在电脑上解压，打开 `addon` 文件夹，找到 `six_group_buy`。
 3. 用服务器面板的文件管理器或 SFTP 打开 V10 网站根目录。这里应能看到 `config.php`、`vendor` 和 `public`。
 4. 进入 `public/plugins/addon/`，上传整个 `six_group_buy` 文件夹。上传后应能找到下面这个文件。
@@ -46,3 +52,5 @@ PHP 需要 BCMath 和 mbstring。给负责拼团的管理员分配对应页面�
 确认处理完毕并备份后，到「应用列表」找到「商品拼团」，先停用。确实不再使用时再点「卸载」。
 
 批量勾选仅作用于当前页可售商品。保存前请核对两个页签的新增和移出明细，移出商品会终止对应未成团的活动。
+
+先用 `SHA256SUMS.txt` 校验 ZIP，再解压至 `public/plugins/`，检查 `public/plugins/addon/six_group_buy/` 下的入口文件。

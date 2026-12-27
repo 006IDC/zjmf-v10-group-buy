@@ -25,6 +25,7 @@ def check(ok, message):
 
 check(re.fullmatch(r"v\d+\.\d+\.\d+(-rc\.\d+)?", tag), "Invalid version")
 if os.getenv("GITHUB_REF_TYPE") == "tag":
+    check(assets.get("published") is not False, "Internal candidate cannot be published")
     check(os.environ["GITHUB_REF_NAME"] == release_tag, "Tag differs from release metadata")
 check(assets["prerelease"] is ("-rc." in tag), "Wrong prerelease flag")
 check(assets["extract_to"] == "public/plugins/" and
