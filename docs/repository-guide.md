@@ -6,7 +6,7 @@
 
 ## 使用前确认
 
-- 当前内部候选为 `1.0.1`，标识为 `SixGroupBuy / six_group_buy`。
+- 当前版本为 `1.0.1`，标识为 `SixGroupBuy / six_group_buy`。
 - 本次试装使用 V10 10.7.5、PHP 7.4.33 和 MySQL 5.7.44。
 - 需 BCMath、Mbstring；无需官方 PromoCode。本地构建 ZIP 另需 Zip 扩展。
 - 0.1 元模式默认关闭，是预算控制的获客补贴，不是保本方案。续费仍由 V10 按当时正常价格处理。

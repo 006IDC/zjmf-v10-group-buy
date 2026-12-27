@@ -1,11 +1,9 @@
-# 1.0.1 内部验收候选
+# 1.0.1 更新说明
 
-多人编辑时检查活动最新状态。旧页保存不会移除刚加的商品或提前结束新团。遇到冲突请刷新并重新核对商品清单。
+修复会员中心部分拼团页面空白的问题。多人编辑同一活动时，旧页面不能再移除刚加入的商品或提前结束新团。遇到保存冲突时，请刷新页面后重新核对。
 
-仅用于隔离验收。先备份插件目录与数据库，升级后刷新浏览器。回退需同时恢复对应版本文件和数据库。
+适用于智简魔方 V10 10.7.5 默认模板。全新安装时，将安装包中的 `addon` 目录解压到 `public/plugins/`，确认插件位于 `public/plugins/addon/six_group_buy/`。
 
-适用于 10.7.5 隔离站全新安装。已有同名版本请勿直接覆盖。
+已安装其他版本的站点请勿直接覆盖。升级前暂停相关任务，备份站点文件、数据库和队列，在副本验证同标识 1.0.0 r2 的本地升级。恢复时使用同一时间点的备份，刷新缓存并核对记录后再恢复任务。 本版不支持从 CommunityGroupBuy 迁移。
 
-本次试装包为 `six_group_buy_1.0.1_v10_import.zip`。
-
-先用 `SHA256SUMS.txt` 校验 ZIP，再解压至 `public/plugins/`，检查 `public/plugins/addon/six_group_buy/` 下的入口文件。
+[下载安装包](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.1/six_group_buy_1.0.1_v10_import.zip) · [SHA-256 校验文件](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.1/SHA256SUMS.txt) · [应用市场](https://my.idcsmart.com/shop/shop_detail.html?id=2824)
