@@ -1,6 +1,6 @@
 # 商品拼团 1.0.1 安装与使用
 
-[下载安装包](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.1/six_group_buy_1.0.1_v10_import.zip) · [SHA-256 校验文件](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.1/SHA256SUMS.txt)
+[下载安装包](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.1-r2/six_group_buy_1.0.1_v10_import.zip) · [SHA-256 校验文件](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.1-r2/SHA256SUMS.txt)
 
 适用于智简魔方 V10 10.7.5 默认模板。全新安装时，将安装包中的 `addon` 目录解压到 `public/plugins/`，确认插件位于 `public/plugins/addon/six_group_buy/`。
 

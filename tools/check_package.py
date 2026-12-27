@@ -30,7 +30,7 @@ if os.getenv("GITHUB_REF_TYPE") == "tag":
 check(assets["prerelease"] is ("-rc." in tag), "Wrong prerelease flag")
 check(assets["extract_to"] == "public/plugins/" and
       assets["install_directory"] == "public/plugins/" + root.rstrip("/"), "Wrong install path")
-for doc in ("INSTALLATION.md", "COMPATIBILITY.md", f"RELEASE-{tag[1:]}.md"):
+for doc in ("INSTALLATION.md", "COMPATIBILITY.md", f"RELEASE-{release_tag[1:]}.md"):
     check((docs / doc).read_text().strip(), f"Empty {doc}")
 
 
@@ -64,7 +64,7 @@ installer = dist / assets["installer"]
 check(installer.parent == dist and installer.suffix == ".zip", "Invalid installer name")
 if assets.get("published", False) and not assets["prerelease"]:
     link = f"https://github.com/006IDC/zjmf-v10-group-buy/releases/download/{release_tag}/{installer.name}"
-    check(Path("CHANGELOG.md").read_text().split("## ", 1)[-1].startswith(f"[{tag[1:]}](docs/RELEASE-{tag[1:]}.md)"),
+    check(Path("CHANGELOG.md").read_text().split("## ", 1)[-1].startswith(f"[{release_tag[1:]}](docs/RELEASE-{release_tag[1:]}.md)"),
           "Latest changelog entry differs from release metadata")
     for doc in (Path("README.md"), docs / "INSTALLATION.md"):
         check(link in doc.read_text(), f"Incorrect installer link in {doc}")
