@@ -6,9 +6,9 @@
     var createControl = document.getElementById('cgb-create');
     if (!root || !createControl) return;
     // Vue 2 挂载会替换壳层内的子节点。必须校验当前按钮实例，不能只看旧根节点。
-    if (root.getAttribute('data-booted') === '1.0.0'
+    if (root.getAttribute('data-booted') === '1.0.1'
       && createControl.getAttribute('data-cgb-bound') === '1') return;
-    root.setAttribute('data-booted', '1.0.0');
+    root.setAttribute('data-booted', '1.0.1');
 
     var apiBase = '/console/v1/six_group_buy';
     var inviteParam = new URLSearchParams(window.location.search).get('join_group');

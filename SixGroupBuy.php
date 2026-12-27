@@ -18,7 +18,7 @@ class SixGroupBuy extends Plugin
         'title' => '商品拼团',
         'description' => '用户自助选商品发起3人、5人、10人团，支持白名单内10人全0.1元基础款，只优惠首次开通。',
         'author' => '006IDC',
-        'version' => '1.0.0',
+        'version' => '1.0.1',
     ];
 
     public function install()
@@ -27,7 +27,7 @@ class SixGroupBuy extends Plugin
         return true;
     }
 
-    // 2.x 的事件、导航和权限定义未变，升级保留 V10 注册和站点自定义设置。
+    // 1.0.1 的事件、导航和权限定义未变，升级保留 V10 注册和站点自定义设置。
     public function upgrade()
     {
         $this->migrate();

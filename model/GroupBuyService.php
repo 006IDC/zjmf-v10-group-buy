@@ -99,17 +99,30 @@ final class GroupBuyService
 
     public static function settings()
     {
-        return self::readSettings(false);
+        $settings = self::readSettings(false);
+        $settings['edit_version'] = self::editVersion($settings);
+        return $settings;
+    }
+
+    private static function editVersion(array $settings)
+    {
+        unset($settings['edit_version']);
+        return hash('sha256', json_encode($settings, JSON_THROW_ON_ERROR));
     }
 
     public static function saveSettings($param)
     {
         try {
             $data = self::validateSettings((array) $param);
-            $result = Db::transaction(function () use ($data) {
+            $expected = $param['edit_version'] ?? null;
+            $result = Db::transaction(function () use ($data, $expected) {
                 $plugin = self::pluginRow(true);
                 if (empty($plugin)) {
                     throw new \RuntimeException('团购插件尚未安装');
+                }
+                $current = self::decodeSettings($plugin['config'] ?? '');
+                if ($expected !== self::editVersion($current)) {
+                    throw new \DomainException('拼团设置已变化，请刷新页面核对后再保存');
                 }
                 // 先在同一事务中终止新设置已不允许的未成团，再校验剩余已承诺预算。
                 $expired = self::expireDisallowedGatheringGroups($data);

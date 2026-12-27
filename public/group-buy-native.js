@@ -117,7 +117,7 @@
             this.$message.error('请核对补贴预算、享受次数和有效时间。');return;
           }
           this.saving = true;
-          var body = { normal_product_ids: this.normalIds, subsidy_product_ids: this.subsidyIds,
+          var body = { edit_version: old.edit_version, normal_product_ids: this.normalIds, subsidy_product_ids: this.subsidyIds,
             subsidy_enabled: this.form.subsidy_enabled ? 1 : 0, subsidy_budget: String(this.form.subsidy_budget),
             subsidy_lifetime_limit: Number(this.form.subsidy_lifetime_limit || 1), group_expire_minutes: Number(this.form.group_expire_minutes || 1440),
             claim_expire_minutes: Number(this.form.claim_expire_minutes || 1440) };

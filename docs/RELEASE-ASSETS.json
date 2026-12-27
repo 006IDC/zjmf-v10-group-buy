@@ -1,12 +1,12 @@
 {
-  "version": "v1.0.0",
-  "installer": "six_group_buy_1.0.0_v10_import.zip",
+  "version": "v1.0.1",
+  "installer": "six_group_buy_1.0.1_v10_import.zip",
   "prerelease": false,
   "runtime_members": 20,
   "install_directory": "public/plugins/addon/six_group_buy",
   "extract_to": "public/plugins/",
   "checksum_file": "SHA256SUMS.txt",
-  "archive_time_utc": "2026-12-15T12:00:00Z",
-  "published": true,
-  "release_tag": "v1.0.0-r2"
+  "archive_time_utc": "2026-12-27T13:14:00Z",
+  "published": false,
+  "release_tag": "v1.0.1"
 }
