@@ -47,6 +47,7 @@ jobs:
       - name: Contract and money tests
         run: |
           php tests/money_test.php
+          php tests/concurrency_test.php
           php tests/contract_test.php
           php tests/promo_dependency_test.php
           php tests/release_order_test.php
@@ -59,6 +60,7 @@ jobs:
         run: |
           node --test tests/product-search.test.cjs
           node --test tests/client-list.test.cjs
+          node --test tests/version.test.cjs
           node --check public/group-buy-native.js
           node --test tests/native-admin.test.cjs
           node --check public/group-buy-client.js
