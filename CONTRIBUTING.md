@@ -33,4 +33,4 @@ php tools/build_release.php
 - 数据库、API 或配置变更必须同步 README、CHANGELOG 和相关文档。
 - 安全问题遵循 [SECURITY.md](SECURITY.md)，不要在公开 Issue 中披露可利用细节。
 
-发布新版时同步更新 `docs/RELEASE-ASSETS.json` 中的 `archive_time_utc`，使用晚于上版的 UTC 时间，秒数取偶数。构建后运行 `python3 tests/template_upgrade.py`。保留旧页编译缓存，覆盖实际 ZIP 并执行本地升级，核对新版页面与业务操作。
+发布新版时同步更新 `docs/RELEASE-ASSETS.json` 中的 `archive_time_utc`，使用晚于上版的 UTC 时间，秒数取偶数。构建后运行 `python3 tests/template_upgrade.py`。保留旧页编译缓存，在测试站通过智简魔方后台升级同标识应用，核对新版页面与业务操作。

@@ -46,15 +46,16 @@ def payload(path):
             if item.is_dir():
                 continue
             check(name not in hashes, f"Duplicate file {name}")
-            hashes[name] = hashlib.sha256(archive.read(item)).hexdigest()
+            source = Path(name[len(root):])
+            check(source.name.lower() != "v10-manifest.json" and source.is_file()
+                  and not source.is_symlink(), f"Unexpected runtime file {name}")
+            expected = source.read_bytes()
+            data = archive.read(item)
+            check(data == expected, f"Runtime file differs from source: {name}")
+            hashes[name] = hashlib.sha256(data).hexdigest()
         version = re.search(rb"""['"]version['"]\s*=>\s*['"]([^'"]+)['"]""", archive.read(entry))
         check(version and version[1].decode() == tag[1:], "Wrong entry version")
-        index = root + "v10-manifest.json"
-        check(index in hashes, "Missing offline manifest")
-        expected = {k: v for k, v in hashes.items() if k != index}
-        check(json.loads(archive.read(index)) == {"version": tag[1:], "files": expected},
-              "Offline manifest mismatch")
-    check(len(expected) == assets["runtime_members"], "Unexpected runtime file count")
+    check(len(hashes) == assets["runtime_members"], "Unexpected runtime file count")
     return hashes
 
 
