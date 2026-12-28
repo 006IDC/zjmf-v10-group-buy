@@ -30,7 +30,7 @@ if os.getenv("GITHUB_REF_TYPE") == "tag":
 check(assets["prerelease"] is ("-rc." in tag), "Wrong prerelease flag")
 check(assets["extract_to"] == "public/plugins/" and
       assets["install_directory"] == "public/plugins/" + root.rstrip("/"), "Wrong install path")
-for doc in ("INSTALLATION.md", "COMPATIBILITY.md", f"RELEASE-{tag[1:]}.md"):
+for doc in ("INSTALLATION.md", "COMPATIBILITY.md", f"RELEASE-{release_tag[1:]}.md"):
     check((docs / doc).read_text().strip(), f"Empty {doc}")
 
 
@@ -46,15 +46,16 @@ def payload(path):
             if item.is_dir():
                 continue
             check(name not in hashes, f"Duplicate file {name}")
-            hashes[name] = hashlib.sha256(archive.read(item)).hexdigest()
+            source = Path(name[len(root):])
+            check(source.name.lower() != "v10-manifest.json" and source.is_file()
+                  and not source.is_symlink(), f"Unexpected runtime file {name}")
+            expected = source.read_bytes()
+            data = archive.read(item)
+            check(data == expected, f"Runtime file differs from source: {name}")
+            hashes[name] = hashlib.sha256(data).hexdigest()
         version = re.search(rb"""['"]version['"]\s*=>\s*['"]([^'"]+)['"]""", archive.read(entry))
         check(version and version[1].decode() == tag[1:], "Wrong entry version")
-        index = root + "v10-manifest.json"
-        check(index in hashes, "Missing offline manifest")
-        expected = {k: v for k, v in hashes.items() if k != index}
-        check(json.loads(archive.read(index)) == {"version": tag[1:], "files": expected},
-              "Offline manifest mismatch")
-    check(len(expected) == assets["runtime_members"], "Unexpected runtime file count")
+    check(len(hashes) == assets["runtime_members"], "Unexpected runtime file count")
     return hashes
 
 
@@ -63,7 +64,7 @@ installer = dist / assets["installer"]
 check(installer.parent == dist and installer.suffix == ".zip", "Invalid installer name")
 if assets.get("published", False) and not assets["prerelease"]:
     link = f"https://github.com/006IDC/zjmf-v10-group-buy/releases/download/{release_tag}/{installer.name}"
-    check(Path("CHANGELOG.md").read_text().split("## ", 1)[-1].startswith(f"[{tag[1:]}](docs/RELEASE-{tag[1:]}.md)"),
+    check(Path("CHANGELOG.md").read_text().split("## ", 1)[-1].startswith(f"[{release_tag[1:]}](docs/RELEASE-{release_tag[1:]}.md)"),
           "Latest changelog entry differs from release metadata")
     for doc in (Path("README.md"), docs / "INSTALLATION.md"):
         check(link in doc.read_text(), f"Incorrect installer link in {doc}")

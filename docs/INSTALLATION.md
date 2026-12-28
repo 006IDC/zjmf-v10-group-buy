@@ -1,14 +1,18 @@
 # 商品拼团 1.0.1 安装与使用
 
-[下载安装包](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.1/six_group_buy_1.0.1_v10_import.zip) · [SHA-256 校验文件](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.1/SHA256SUMS.txt)
+[下载安装包](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.1-r2/six_group_buy_1.0.1_v10_import.zip) · [SHA-256 校验文件](https://github.com/006IDC/zjmf-v10-group-buy/releases/download/v1.0.1-r2/SHA256SUMS.txt)
 
 适用于智简魔方 V10 10.7.5 默认模板。全新安装时，将安装包中的 `addon` 目录解压到 `public/plugins/`，确认插件位于 `public/plugins/addon/six_group_buy/`。
 
-已安装其他版本的站点请勿直接覆盖。升级前暂停相关任务，备份站点文件、数据库和队列，在副本验证同标识 1.0.0 r2 的本地升级。恢复时使用同一时间点的备份，刷新缓存并核对记录后再恢复任务。 本版不支持从 CommunityGroupBuy 迁移。
+已安装其他版本的站点请勿直接覆盖。升级前暂停相关任务，备份站点文件、数据库和队列，先在站点副本验证从同标识 1.0.0 r2 通过智简魔方后台升级的流程。恢复时使用同一时间点的备份，刷新缓存并核对记录后再恢复任务。 本版不支持从 CommunityGroupBuy 迁移。
 
 客户可在会员中心开团、邀请好友参团，成团后按团价下单。支持 3 人、5 人和 10 人团。
 
 [适用环境](COMPATIBILITY.md)
+
+## 已安装的站点如何升级
+
+请先备份站点文件和数据库，在测试站验证升级。打开智简魔方后台「应用 → 应用列表 → 其他应用升级」，确认应用标识一致、授权有效且有兼容的更高版本后，再点升级。没有可用更新时，请勿直接覆盖或卸载重装。
 
 ## 首次安装
 

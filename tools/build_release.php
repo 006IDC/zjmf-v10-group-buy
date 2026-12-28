@@ -70,18 +70,6 @@ try {
             releaseFail('无法设置发布元数据：' . $relative);
         }
     }
-    $index = 'addon/six_group_buy/v10-manifest.json';
-    $body = json_encode(['version' => $version, 'files' => $expected], JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n";
-    $tmp = tmpfile();
-    $path = stream_get_meta_data($tmp)['uri'];
-    if (fwrite($tmp, $body) !== strlen($body) || !fflush($tmp) || !touch($path, $mtime)
-        || !$zip->addFile($path, $index)
-        || !$zip->setExternalAttributesName($index, ZipArchive::OPSYS_UNIX, 0100644 << 16)
-        || !$zip->setCompressionName($index, ZipArchive::CM_STORE)) {
-        throw new RuntimeException('Cannot add offline manifest');
-    }
-    $expected[$index] = hash('sha256', $body);
-    ksort($expected, SORT_STRING);
 } finally {
     $zip->close();
 }
